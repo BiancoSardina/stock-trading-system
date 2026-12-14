@@ -11,7 +11,7 @@ TESTS = ["test_decision_manager.py", "test_stock_pool_v12.py", "test_pool_gate_v
          "test_regressions.py", "test_entry_policy.py", "test_rebound_pool.py",
          "test_decision_bundle.py", "test_startup_policy.py", "test_pool_pipeline.py",
          "test_buy_state.py", "test_analysis_completeness.py", "test_pool_mode.py",
-         "test_market_fallbacks.py"]
+         "test_market_fallbacks.py", "test_opening_monitor.py"]
 
 with tempfile.TemporaryDirectory(prefix="stock_regression_") as temp:
     target = Path(temp)
@@ -19,6 +19,9 @@ with tempfile.TemporaryDirectory(prefix="stock_regression_") as temp:
         path = target / source.relative_to(ROOT)
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, path)
+    fixture = Path("tests/fixtures/opening_heat_20261211.json")
+    (target / fixture.parent).mkdir(exist_ok=True)
+    shutil.copy2(ROOT / fixture, target / fixture)
     data = target / "runtime_data"
     data.mkdir()
     (data / "positions.json").write_text('{"stock": [], "etf": []}', encoding="utf-8")

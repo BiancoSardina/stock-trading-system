@@ -42,3 +42,5 @@ research_candidates_latest.json
 research_candidates.json
 daily_history/
 breadth_cache.json
+opening_monitor_data/
+opening_monitor_preview/
