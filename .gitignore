@@ -44,3 +44,6 @@ daily_history/
 breadth_cache.json
 opening_monitor_data/
 opening_monitor_preview/
+# AKShare 兜底桥独立环境（2026-10-21）
+.venv_ak/
+source_health.json

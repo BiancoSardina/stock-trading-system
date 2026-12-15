@@ -147,7 +147,7 @@ def main():
             seen.add(code)
             # 粗筛：排除ST/退市/异常
             if "ST" in name.upper() or "退" in name: continue
-            # 板块过滤已取消(2026-10-17)：全A股（主板/创业板/科创板/北交所）一律放行，仅拦非A股
+            # 板块口径统一走 board_policy(2026-10-20)：主板/创业板/科创板放行，北交所代码层排除
             if not board_policy.is_allowed(code): continue
             try:
                 amount = float(s.get("amount", 0))

@@ -3,7 +3,8 @@
 股票池V1.1 — 第一层：全市场拉取 + 基础过滤（stock_scanner）
 ============================================================
 数据源：新浪 Market_Center（实测 26s 拉全市场 5538 只，稳定）
-板块口径：2026-10-17 起取消板块过滤，全 A 股（主板/创业板/科创板/北交所）统一入扫描。
+板块口径：2026-10-17 起取消板块过滤，主板/创业板/科创板统一入扫描；
+           2026-10-20 起北交所在 board_policy 代码层排除（EXCLUDE_BJ，报告不标注）。
            前缀、涨跌幅限制见 board_policy.py；BOARD_FILTER=main 可回滚为只做沪深主板。
 
 设计依据：~/.hermes/scripts/stock_pool_design_v1.md §4.1 + V1.1修改四
@@ -24,6 +25,7 @@ LIMIT_DOWN = -9.9          # 兼容旧引用；实际按 board_policy.limit_pct 
 PAGE_SIZE = 100
 LAST_FETCH_COMPLETE = False
 MAX_PAGE = 70              # 全市场 hs_a 约 56 页
+MIN_MARKET_ROWS = 3000     # 完整性下限：A股实际≈5500只，低于3000视为分页被限流截断
 
 
 def _fetch(url, retries=3, timeout=25):
@@ -71,11 +73,36 @@ def fetch_all_stocks(max_page=MAX_PAGE):
         if not isinstance(arr, list):
             break
         if not arr:
-            LAST_FETCH_COMPLETE = bool(out)
+            # 空页既可能是“翻到末页”，也可能是第4页起被 456 限流返回空数组。
+            # 2026-10-20 午盘事故：仅拉到300只（3页）就被判 complete，全市场口径失真5%。
+            # 完整性以 MIN_MARKET_ROWS 兜底；未达下限先退避重试该页，仍空则判不完整。
+            if len(out) < MIN_MARKET_ROWS:
+                retried = False
+                for attempt in range(3):
+                    time.sleep(4 + attempt * 4)
+                    try:
+                        raw = _fetch(url)
+                    except Exception:
+                        raw = None
+                    if not raw or raw.strip() == "null":
+                        continue
+                    try:
+                        arr = json.loads(raw)
+                    except json.JSONDecodeError:
+                        continue
+                    if isinstance(arr, list) and arr:
+                        retried = True
+                        break
+                if retried:
+                    out.extend(arr)
+                    pn += 1
+                    time.sleep(0.2)
+                    continue
+            LAST_FETCH_COMPLETE = len(out) >= MIN_MARKET_ROWS
             break
         out.extend(arr)
         if len(arr) < PAGE_SIZE:
-            LAST_FETCH_COMPLETE = True
+            LAST_FETCH_COMPLETE = len(out) >= MIN_MARKET_ROWS
             break
         pn += 1
         time.sleep(0.2)  # 新浪分页限速（实测 0.2s 稳定）

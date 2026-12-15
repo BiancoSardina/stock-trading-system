@@ -21,6 +21,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import runtime
 import short_term as st
+
+# 本套件不测换源记忆/退役，避免写生产 source_health.json
+os.environ.setdefault("SRC_HEALTH_DISABLE", "1")
 import data_package_upload as upload
 
 
@@ -49,9 +52,10 @@ class BreadthFallbackTests(unittest.TestCase):
         self.assertIn("新浪全市场扫描", detail[0])
 
     def test_both_sources_dead_keeps_missing_neutral(self):
-        """两源都不可用 → 仍记"缺失"(中性8分)，不猜数据。"""
+        """三源都不可用（东财/新浪/AKShare）→ 仍记"缺失"(中性8分)，不猜数据。"""
         with patch.object(st, "_em_breadth_counts", side_effect=ValueError("x")), \
-             patch.object(st, "_sina_breadth_counts", side_effect=ValueError("y")):
+             patch.object(st, "_sina_breadth_counts", side_effect=ValueError("y")), \
+             patch.object(st, "_ak_breadth_counts", side_effect=ValueError("z")):
             _score, detail = st._breadth_score()
         self.assertEqual(detail[0], "涨跌家数数据缺失(中性8分)")
 
@@ -102,7 +106,8 @@ class ExternalFallbackTests(unittest.TestCase):
 
     def test_external_missing_when_both_dead(self):
         with patch.object(st, "em_get", side_effect=OSError("empty reply")), \
-             patch.object(st, "_sina_us_change", side_effect=ValueError("缺失")):
+             patch.object(st, "_sina_us_change", side_effect=ValueError("缺失")), \
+             patch.object(st, "ak_call", side_effect=RuntimeError("AK不可用")):
             score, detail = st._external_score()
         self.assertEqual(score, 6 + 5)
         self.assertTrue(all("缺失" in item for item in detail))
@@ -128,7 +133,8 @@ class MarketScoreGateTests(unittest.TestCase):
              patch.object(st, "_volume_score", return_value=(20, "正常")), \
              patch.object(st, "_external_score", return_value=(20, ["正常"])), \
              patch.object(st, "_em_breadth_counts", side_effect=ValueError("x")), \
-             patch.object(st, "_sina_breadth_counts", side_effect=ValueError("y")):
+             patch.object(st, "_sina_breadth_counts", side_effect=ValueError("y")), \
+             patch.object(st, "_ak_breadth_counts", side_effect=ValueError("z")):
             lines = st.market_score()
         self.assertFalse(st.MARKET["data_ok"])
         self.assertEqual(st.MARKET["state"], "UNKNOWN")

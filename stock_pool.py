@@ -165,8 +165,14 @@ def score_stock(code, name, ind_score, bench_chg20, bench300_chg20, amount=None,
         vols = [int(k["volume"]) for k in kline]
     except Exception:
         return None
-    if len(closes) < 60 or not all(positive(x) for x in closes + highs + lows):
+    if not all(positive(x) for x in closes + highs + lows):
         return None
+    if len(closes) < 60:
+        # 数据不足而非取数失败：新股上市不足 60 个交易日（实测最短仅 2 日），
+        # 东财 push2his 本机黑洞、腾讯/新浪旧代码均查无历史。若按“失败”计数会顶爆
+        # 容忍阈值(15)导致整池中止，故按显式排除（写进位置硬排除清单+scan_metrics.short_history）。
+        return {"code": code, "name": name,
+                "_exclude": f"历史K线不足60日（仅{len(closes)}日，上市时间不足，无法评分）"}
 
     if not quote_is_fresh(rt) or not positive(rt.get("cur")) or not positive(rt.get("prev")):
         return None
@@ -488,7 +494,10 @@ def main():
     all_stocks = stock_scanner.fetch_all_stocks()
     if not stock_scanner.LAST_FETCH_COMPLETE:
         raise RuntimeError("数据分级=停止：全市场列表不完整，保留上一批正式池")
-    breadth = short_term.breadth_from_rows(all_stocks)
+    # 涨跌家数用"与池内候选同一口径"的列表统计（board_policy 单一出口过滤），
+    # 避免排除的板块仍计入 breadth 造成市场分偏置。
+    breadth = short_term.breadth_from_rows(
+        [r for r in all_stocks if board_policy.is_allowed(r.get("code", ""))])
 
     # ② 市场状态（不再直接 raise：由 pool_mode.classify 决定 正式/降级研究/停止）
     try:
@@ -554,7 +563,7 @@ def main():
         pass
 
     # ⑥ 启动评分：完整日线缓存 + 新鲜报价；串行执行，实测耗时写入scan_metrics。
-    scored, fail, pos_excluded = [], 0, []
+    scored, fail, pos_excluded, short_hist = [], 0, [], []
     scan_started = time.monotonic()
     step_deadline = float(os.environ.get("PIPELINE_STEP_DEADLINE", "inf"))
     metrics = {"source_count": len(all_stocks), "basic_count": len(kept),
@@ -634,7 +643,10 @@ def main():
         e = results[i]
         if e:
             if e.get("_exclude"):
-                pos_excluded.append(f"{e['code']} {e['name']}: {e['_exclude']}")
+                item = f"{e['code']} {e['name']}: {e['_exclude']}"
+                pos_excluded.append(item)
+                if str(e.get("_exclude", "")).startswith("历史K线不足60日"):
+                    short_hist.append(item)
             else:
                 e["industry"] = c["industry"]
                 e["industry_score"] = c["industry_score"]
@@ -648,9 +660,14 @@ def main():
             save_progress()
             raise RuntimeError(f"候选行情失败过多（失败{fail}/{len(candidates)}）；停止扫描并保留旧批次")
     metrics["complete"] = True
+    metrics["short_history"] = len(short_hist)
     save_progress()
-    print(f"[stock_pool] 评分完成: 成功{len(scored)} 失败{fail} 位置硬排除{len(pos_excluded)}",
+    print(f"[stock_pool] 评分完成: 成功{len(scored)} 失败{fail} 位置硬排除{len(pos_excluded)}"
+          + (f"（其中历史不足{len(short_hist)}只：上市不足60日，已显式排除不计失败）" if short_hist else ""),
           file=sys.stderr, flush=True)
+    if short_hist and len(short_hist) > max(15, int(len(candidates) * 0.10)):
+        print(f"[stock_pool] ⚠️ 历史不足标的{len(short_hist)}只占候选{len(short_hist)/len(candidates)*100:.0f}%"
+              f"（>10%），池覆盖受损，需补历史数据源", file=sys.stderr, flush=True)
 
     if bench_chg20 is None or bench300_chg20 is None:
         # 基准缺失不再整批中止：按 2026-09-22 规则降级为研究候选（RS 记 0 并标注）

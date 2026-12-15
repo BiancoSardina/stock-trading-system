@@ -3,10 +3,11 @@
 短线套利分析系统 — 统一分析ETF+个股
 供 09:30一条龙(09:50) / 11:10 / 12:30一条龙(12:50) / 14:20一条龙(14:40) 四个时段使用
 """
-import json, urllib.request, sys, os, time
+import json, urllib.request, sys, os, time, subprocess
 from datetime import datetime, timedelta
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
 import position_manager
 import decision_manager
 import entry_policy
@@ -407,17 +408,154 @@ def _position_health_report():
     return "\n".join(lines)
 
 
-def get_indices():
-    data = sina_get("https://hq.sinajs.cn/list=sh000001,sz399006,sh000688").decode("gbk")
+INDEX_SYMBOLS = [("sh000001", "上证指数"), ("sz399006", "创业板指"), ("sh000688", "科创50")]
+INDEX_NAMES = {code: name for code, name in INDEX_SYMBOLS}
+
+
+def _parse_sina_index_raw(raw):
+    """解析新浪 hq.sinajs.cn 指数行情（字段：名称,今开,昨收,现价,最高,最低,...成交量,成交额,...,日期,时间）"""
     result = {}
-    for line in data.split(";\n"):
+    for line in raw.split(";\n"):
         if "hq_str_" not in line: continue
         parts = line.split(",")
-        if len(parts) < 4: continue
+        if len(parts) < 6: continue
         name = parts[0].split('"')[-1] if '"' in parts[0] else "?"
-        result[name] = {"price": float(parts[3]), "prev": float(parts[2]),
-                        "chg": round((float(parts[3])-float(parts[2]))/float(parts[2])*100, 2)}
+        try:
+            price, prev = float(parts[3]), float(parts[2])
+            if price <= 0 or prev <= 0: continue
+            result[name] = {
+                "price": price, "prev": prev,
+                "open": float(parts[1] or 0), "high": float(parts[4] or 0),
+                "low": float(parts[5] or 0),
+                "vol": float(parts[8] or 0) if len(parts) > 8 else 0.0,
+                "date": parts[30][:10] if len(parts) > 30 else "",
+                "chg": round((price - prev) / prev * 100, 2),
+            }
+        except (ValueError, IndexError):
+            continue
     return result
+
+
+def get_indices(diag=None):
+    """三大指数实时：新浪 hq.sinajs.cn（重试2次）→ AKShare 新浪指数快照兜底。
+    新浪处于失败冷却期时先走 AKShare（自适应换源），恢复后自动升回。
+    diag 传入 dict 时写 {"src":..., "errors":[...]}。取不到返回 {}。"""
+    d = diag if isinstance(diag, dict) else {}
+    errors = d.setdefault("errors", [])
+    result = {}
+    if not src_skip(SRC_SINA_HQ) and not src_cooldown(SRC_SINA_HQ):
+        attempts = src_attempts(SRC_SINA_HQ)
+        for attempt in range(attempts):
+            try:
+                raw = sina_get("https://hq.sinajs.cn/list=sh000001,sz399006,sh000688").decode("gbk", "ignore")
+                result = _parse_sina_index_raw(raw)
+                if not result:
+                    raise ValueError("新浪指数行情为空")
+                mark_src_ok(SRC_SINA_HQ)
+                d["src"] = "新浪"
+                break
+            except Exception as exc:
+                if attempt < attempts - 1:
+                    time.sleep(0.8)
+                    continue
+                mark_src_fail(SRC_SINA_HQ, exc)
+                errors.append(f"新浪:{type(exc).__name__}")
+    if result and len(result) >= len(INDEX_SYMBOLS):
+        return result
+    # 缺任一指数（或新浪在冷却期）→ 用 AKShare 补齐，只补缺口
+    try:
+        payload = ak_call("index_spot")
+        for name, quote in (payload.get("quotes") or {}).items():
+            result.setdefault(name, quote)
+        mark_src_ok(SRC_AK)
+        d["src"] = "新浪+AKShare补充" if result else payload.get("src", "AKShare")
+    except Exception as exc:
+        mark_src_fail(SRC_AK, exc)
+        errors.append(f"AK指数实时:{str(exc)[:80]}")
+    return result
+
+
+# ===== 指数日K三跳：新浪(quotes.sina.cn) → 东财(push2his/curl) → AKShare =====
+
+def _sina_index_kline(symbol, days):
+    """新浪 quotes.sina.cn 日K（抗限流端点，含当日未完成bar）"""
+    url = (f"https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData"
+           f"?symbol={symbol}&scale=240&ma=5&datalen={days}")
+    kl = json.loads(sina_get(url).decode("utf-8", "ignore"))
+    if not isinstance(kl, list) or len(kl) < 2:
+        raise ValueError("新浪指数日K为空")
+    return [{"day": str(k["day"])[:10], "open": float(k["open"]), "high": float(k["high"]),
+             "low": float(k["low"]), "close": float(k["close"]),
+             "volume": float(k.get("volume") or 0)} for k in kl]
+
+
+def _em_secid(symbol):
+    """sh000001→1.000001 / sz399006→0.399006（东财 push2his 口径）"""
+    return ("1." if symbol.startswith("sh") else "0.") + symbol[2:]
+
+
+def _em_index_kline(symbol, days):
+    """东财 push2his 日K。push2his 对 urllib 会偶发 RemoteDisconnected（curl 秒通），统一走 curl。"""
+    url = (f"https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={_em_secid(symbol)}"
+           f"&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58"
+           f"&klt=101&fqt=1&end=20500101&lmt={days}")
+    proc = subprocess.run(["curl", "-s", "--max-time", "15",
+                           "-H", "User-Agent: Mozilla/5.0",
+                           "-H", "Referer: https://quote.eastmoney.com/", url],
+                          capture_output=True)
+    d = json.loads((proc.stdout or b"").decode("utf-8", "ignore"))
+    klines = ((d.get("data") or {}).get("klines")) or []
+    if not klines:
+        raise ValueError("东财指数日K为空")
+    out = []
+    for ln in klines:
+        p = ln.split(",")
+        out.append({"day": p[0][:10], "open": float(p[1]), "close": float(p[2]),
+                    "high": float(p[3]), "low": float(p[4]), "volume": float(p[5])})
+    return out[-days:]
+
+
+def _ak_index_kline(symbol, days):
+    payload = ak_call("index_kline", symbol, max(days, 120))
+    bars = payload.get("bars") or []
+    if len(bars) < 2:
+        raise ValueError("AK指数日K为空")
+    return bars, payload.get("src", "AKShare"), bool(payload.get("volume_ok", False))
+
+
+def get_index_kline(symbol, days=120, diag=None):
+    """指数日K（三跳兜底）。失败返回 []。
+    diag 传入 dict 时写 {"src": 来源, "volume_ok": bool, "errors":[各源失败原因]}。
+    顺序：新浪 quotes.sina.cn（含当日bar）→ 东财 push2his → AKShare（新浪hisdata→腾讯）。"""
+    d = diag if isinstance(diag, dict) else {}
+    errors = d.setdefault("errors", [])
+    kline_sources = [(SRC_SINA_KLINE, _sina_index_kline), (SRC_EM_KLINE, _em_index_kline)]
+    for name, fetch in ordered_sources(kline_sources):
+        attempts = src_attempts(name)
+        for attempt in range(attempts):
+            try:
+                bars = fetch(symbol, days)
+                if len(bars) < 2:
+                    raise ValueError("日K不足2根")
+                mark_src_ok(name)
+                d.update({"src": name, "volume_ok": True})
+                return bars
+            except Exception as exc:
+                if attempt < attempts - 1:
+                    time.sleep(0.8)
+                    continue
+                mark_src_fail(name, exc)
+                errors.append(f"{name.split('-')[0]}:{type(exc).__name__}")
+    try:
+        bars, src, vol_ok = _ak_index_kline(symbol, days)
+        mark_src_ok(SRC_AK)
+        d.update({"src": src, "volume_ok": vol_ok})
+        return bars
+    except Exception as exc:
+        mark_src_fail(SRC_AK, exc)
+        errors.append(f"AK:{str(exc)[:80]}")
+    return []
+
 
 def calc_ema(prices, n):
     if not prices or len(prices) < n: return None
@@ -450,14 +588,7 @@ def calc_atr(highs, lows, closes, n=14):
         trs.append(max(h-l, abs(h-pc), abs(l-pc)))
     return round(sum(trs)/n, 4)
 
-def get_index_kline(symbol, days=120):
-    """指数K线（quotes.sina.cn 抗限流端点；symbol 形如 sh000001/sz399006），用于RS相对强度对比"""
-    url = (f"https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData"
-           f"?symbol={symbol}&scale=240&ma=5&datalen={days}")
-    try:
-        return json.loads(sina_get(url).decode("utf-8", "ignore"))
-    except Exception:
-        return []
+
 
 # ===== 市场环境评分 Market Score（第一维度：仓位/风险总闸门） =====
 # 四维加权：指数趋势30 + 赚钱效应30 + 成交量20 + 外部环境20 = 0~100分
@@ -469,29 +600,229 @@ def em_get(url, ref="https://quote.eastmoney.com/", timeout=10):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": ref})
     return urllib.request.urlopen(req, timeout=timeout).read()
 
+# ===== AKShare 兜底通道（第三条独立取数路径，2026-10-21 用户需求）=====
+# 触发条件：新浪、东财两跳都取不到该字段时才调用（今天 15:43 上证日K单点失败 →
+# 整个市场闸门 UNKNOWN，就是这种场景）。
+# 运行方式：独立 venv（.venv_ak）子进程跑 ak_bridge.py，akshare/pandas 不装进主环境。
+# 纪律（用户数据真实性铁律）：
+#   ① AK 取到的数必须带来源标签写进评分明细，让别人一眼看到换过源；
+#   ② AK 也失败 → 照旧记“缺失” → 闸门 UNKNOWN，绝不用中性分/旧数据冒充完整评分；
+#   ③ 一次进程内失败结果缓存，避免 3 个指数各等一次超时。
+AK_PYTHON = os.environ.get("AK_BRIDGE_PYTHON") or os.path.join(SCRIPT_DIR, ".venv_ak", "bin", "python3")
+AK_BRIDGE_SCRIPT = os.path.join(SCRIPT_DIR, "ak_bridge.py")
+AK_TIMEOUT = int(os.environ.get("AK_BRIDGE_TIMEOUT", "60"))
+AK_CACHE = {}
+
+
+def ak_call(kind, *args):
+    """调 AKShare 桥，返回 payload dict；失败抛 RuntimeError（同进程内失败结果复用）。"""
+    key = (kind,) + tuple(str(a) for a in args)
+    if key in AK_CACHE:
+        cached = AK_CACHE[key]
+        if isinstance(cached, Exception):
+            raise cached
+        return cached
+
+    def _fail(exc):
+        AK_CACHE[key] = exc
+        raise exc
+
+    if os.environ.get("AK_BRIDGE_DISABLE") == "1":
+        _fail(RuntimeError("AK桥已禁用(AK_BRIDGE_DISABLE=1)"))
+    if not (os.path.exists(AK_PYTHON) and os.path.exists(AK_BRIDGE_SCRIPT)):
+        _fail(RuntimeError("AK桥未安装(缺.venv_ak或ak_bridge.py)"))
+    try:
+        proc = subprocess.run([AK_PYTHON, AK_BRIDGE_SCRIPT, kind, *[str(a) for a in args]],
+                              capture_output=True, text=True, timeout=AK_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        _fail(RuntimeError(f"AK桥超时({AK_TIMEOUT}s)"))
+    except Exception as exc:
+        _fail(RuntimeError(f"AK桥启动失败:{type(exc).__name__}"))
+    line = ""
+    for raw in reversed((proc.stdout or "").strip().splitlines()):
+        if raw.strip().startswith("{"):
+            line = raw.strip()
+            break
+    try:
+        payload = json.loads(line)
+    except Exception:
+        _fail(RuntimeError(f"AK桥输出异常(rc={proc.returncode})"))
+    if not payload.get("ok"):
+        _fail(RuntimeError(str(payload.get("error") or "AK桥返回失败")))
+    AK_CACHE[key] = payload
+    return payload
+
+# ===== 自适应换源 + 失败记忆（2026-10-21 用户选定方案）=====
+# 目标：不拍死任何“首选”。哪个源刚失败过，就在冷却期（默认300s）内排到后面；
+# 一旦它再成功，立刻升回原位。AKShare 永远垫底（第三跳），只做兜底不做首选——
+# 实测依据：AK 的指数通道上游仍是新浪(hisdata/spot/全市场)，且日K缺当日 bar、
+# 单次 0.65~1.8s（新浪 0.1~0.3s），所以它能证明“多客户端”，不能证明“脱离新浪”。
+SRC_COOLDOWN = int(os.environ.get("SRC_COOLDOWN_SEC", "300"))
+# 退役规则（2026-10-21 用户要求）：“一直黑洞的源直接替换，别浪费时间”
+# 连续失败 SRC_RETIRE_FAILS 次 → 停用 SRC_RETIRE_SEC（默认6h），期间**完全跳过**不发起请求；
+# 到期后自动回到轮转（只试 1 次，再失败立即重新停用），成功后 fails_consec 归零、立刻复活。
+SRC_RETIRE_FAILS = int(os.environ.get("SRC_RETIRE_FAILS", "3"))
+SRC_RETIRE_SEC = int(os.environ.get("SRC_RETIRE_SEC", str(6 * 3600)))
+SRC_HEALTH_FILE = "source_health.json"
+SRC_SINA_KLINE, SRC_SINA_HQ, SRC_SINA_SCAN = "新浪-日K", "新浪-实时", "新浪-全市场"
+SRC_EM_KLINE, SRC_EM_ULIST, SRC_EM_ZTPOOL, SRC_EM_US = "东财-日K", "东财-涨跌家数", "东财-涨跌停", "东财-美股"
+SRC_SINA_US, SRC_AK = "新浪-美股", "AKShare"
+_SRC_HEALTH = {}
+_SRC_HEALTH_LOADED = False
+
+
+def _load_src_health():
+    """从 source_health.json 读上次运行留下的失败记忆（跨 cron 进程生效）。"""
+    global _SRC_HEALTH_LOADED
+    if _SRC_HEALTH_LOADED:
+        return
+    _SRC_HEALTH_LOADED = True
+    if os.environ.get("SRC_HEALTH_DISABLE") == "1":
+        return
+    try:
+        with open(data_path(SRC_HEALTH_FILE), encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict):
+            _SRC_HEALTH.update({k: v for k, v in data.items() if isinstance(v, dict)})
+    except Exception:
+        pass
+
+
+def _save_src_health():
+    if os.environ.get("SRC_HEALTH_DISABLE") == "1":
+        return
+    try:
+        atomic_json(data_path(SRC_HEALTH_FILE), _SRC_HEALTH)
+    except Exception:
+        pass
+
+
+def src_cooldown(name):
+    """该源是否处于短期冷却期（失败后300s内排后，但仍会尝试）。"""
+    if os.environ.get("SRC_HEALTH_DISABLE") == "1":
+        return False
+    _load_src_health()
+    ts = float((_SRC_HEALTH.get(name) or {}).get("fail_ts") or 0)
+    return bool(ts) and (time.time() - ts) < SRC_COOLDOWN
+
+
+def src_retired(name):
+    """该源是否已被停用（连续失败达到阈值后的长时间跳过）。"""
+    if os.environ.get("SRC_HEALTH_DISABLE") == "1" or SRC_RETIRE_SEC <= 0:
+        return False
+    _load_src_health()
+    until = float((_SRC_HEALTH.get(name) or {}).get("retired_until") or 0)
+    return until > time.time()
+
+
+def src_skip(name):
+    """是否完全不该发起请求：已停用，或处于短期冷却（冷却只是排后，停用是跳过）。"""
+    return src_retired(name)
+
+
+def src_attempts(name):
+    """该源本次该试几次：历史连续失败已达阈值的源只试 1 次，别在它身上耗两遍超时。"""
+    _load_src_health()
+    fails = int((_SRC_HEALTH.get(name) or {}).get("fails_consec") or 0)
+    return 1 if fails >= max(1, SRC_RETIRE_FAILS) else 2
+
+
+def mark_src_fail(name: str, error: object = "") -> None:
+    if os.environ.get("SRC_HEALTH_DISABLE") == "1":
+        return
+    _load_src_health()
+    rec = _SRC_HEALTH.setdefault(name, {})
+    rec["fail_ts"] = time.time()
+    rec["fails"] = int(rec.get("fails") or 0) + 1
+    rec["fails_consec"] = int(rec.get("fails_consec") or 0) + 1
+    rec["last_error"] = str(error)[:120]
+    if SRC_RETIRE_SEC > 0 and rec["fails_consec"] >= max(1, SRC_RETIRE_FAILS):
+        rec["retired_until"] = time.time() + SRC_RETIRE_SEC     # 一直黑洞 → 直接停用
+    _save_src_health()
+
+
+def mark_src_ok(name):
+    """恢复即复活：清零连续失败、解除停用（只在原本处于失败/停用态时才写盘）。"""
+    if os.environ.get("SRC_HEALTH_DISABLE") == "1":
+        return
+    _load_src_health()
+    rec = _SRC_HEALTH.get(name)
+    if rec and (rec.get("fail_ts") or rec.get("retired_until") or rec.get("fails_consec")):
+        rec["fail_ts"] = 0
+        rec["retired_until"] = 0
+        rec["fails_consec"] = 0
+        rec["ok_ts"] = time.time()
+        _save_src_health()
+
+
+def ordered_sources(providers, pinned_tail=(SRC_AK,)):
+    """按健康度排序：已停用→剔除、冷却中→排后、其余保持原优先级；AKShare 永远垫底。
+    全部源都被停用时退回完整列表（宁可慢一次，也不能凭空判缺失）。"""
+    active = [p for p in providers if not src_skip(p[0])] or list(providers)
+
+    def key(item):
+        idx, (name, _fn) = item
+        if name in pinned_tail:
+            return (2, idx)
+        return (1 if src_cooldown(name) else 0, idx)
+    return [p for _i, p in sorted(enumerate(active), key=key)]
+
+
+def _with_today_bar(bars, quote):
+    """日K缺当日 bar 时用实时行情补一根（只为 MA/ATR 对齐口径，量能字段留 0）。
+    校验：报价是今天、前收与日K末条收盘偏离≤1%、末条不是未来/过期；任一不满足则不补。"""
+    if not bars or not quote:
+        return bars
+    today = datetime.now().strftime("%Y-%m-%d")
+    if str(bars[-1].get("day"))[:10] >= today:
+        return bars
+    if str(quote.get("date") or "")[:10] != today:
+        return bars
+    prev, cur = float(quote.get("prev") or 0), float(quote.get("price") or 0)
+    if prev <= 0 or cur <= 0:
+        return bars
+    try:
+        if abs(float(bars[-1]["close"]) / prev - 1) > 0.01:
+            return bars          # 前收对不上：可能有复权/缺交易日，宁可不补
+    except (TypeError, ValueError, KeyError):
+        return bars
+    return bars + [{"day": today, "open": float(quote.get("open") or cur),
+                    "high": float(quote.get("high") or cur),
+                    "low": float(quote.get("low") or cur),
+                    "close": cur, "volume": 0.0}]
+
+
 def _trend_score(indices):
-    """① 指数趋势分(30)：上证/创业板/科创50 现价 vs MA20/MA60，每个指数10分"""
+    """① 指数趋势分(30)：上证/创业板/科创50 现价 vs MA20/MA60，每个指数10分。
+    日K来源带标签：换过源（东财/AKShare）会在明细里标出来；三跳全失败则把各源失败
+    原因写进明细（"某指数数据缺失(原因)"），避免只看到一句“数据缺失”无从排查。"""
     score, detail = 0, []
-    for sym, nm in [("sh000001", "上证指数"), ("sz399006", "创业板指"), ("sh000688", "科创50")]:
+    for sym, nm in INDEX_SYMBOLS:
+        diag = {}
+        kl = get_index_kline(sym, 90, diag=diag)
         try:
-            kl = get_index_kline(sym, 90)
+            kl = _with_today_bar(kl, (indices or {}).get(nm))
             closes = [float(k["close"]) for k in kl]
-            cur = (indices or {}).get(nm, {}).get("price") or closes[-1]
-            if len(closes) < 60:
-                raise ValueError("指数K线不足")
+            cur = (indices or {}).get(nm, {}).get("price") or (closes[-1] if closes else None)
+            if len(closes) < 60 or cur is None:
+                raise ValueError(f"日K仅{len(closes)}根(<60)")
             ma20 = sum(closes[-20:]) / 20
             ma60 = sum(closes[-60:]) / 60
+            src = diag.get("src") or "新浪"
+            tag = "" if src.startswith("新浪") else f"[{src}]"
             if cur > ma20:
                 score += 10
-                detail.append(f"{nm}站上MA20✓")
+                detail.append(f"{nm}站上MA20✓{tag}")
             elif cur > ma60:
                 score += 5
-                detail.append(f"{nm}破MA20守MA60△")
+                detail.append(f"{nm}破MA20守MA60△{tag}")
             else:
-                detail.append(f"{nm}破MA60✗")
-        except Exception:
-            detail.append(f"{nm}数据缺失")
+                detail.append(f"{nm}破MA60✗{tag}")
+        except Exception as exc:
+            reason = ";".join(diag.get("errors") or []) or f"{type(exc).__name__}:{exc}"
+            detail.append(f"{nm}数据缺失({reason})")
     return score, detail
+
 
 # ===== 市场数据源兜底（2026-09-23 实测沉淀）=====
 # 症状：push2delay.eastmoney.com TLS 握手完成但服务端空响应(Empty reply)+所有
@@ -560,7 +891,10 @@ def _sina_breadth_counts(force=False):
     return up, dn, fl, "新浪全市场扫描"
 
 def breadth_from_rows(rows):
-    """把调用方已拉取的全市场列表(含北交所/ST，未过滤)折算成涨跌家数，供池链复用避免二次拉取。"""
+    """把调用方已拉取的全市场列表折算成涨跌家数，供池链复用避免二次拉取。
+
+    口径由调用方决定：池链传入的是已过 board_policy.is_allowed 的列表，
+    保证涨跌家数与池内候选同一口径。"""
     up = dn = fl = 0
     for row in rows:
         try:
@@ -577,23 +911,65 @@ def breadth_from_rows(rows):
         return None
     return up, dn, fl, "本轮全市场扫描"
 
+def _ak_breadth_counts():
+    """AKShare 全市场涨跌家数（第三跳，约20s）：东财 ulist 与新浪自建扫描都失败时才用。
+    口径与 _sina_breadth_counts 一致（含北交所/ST，不过滤）。"""
+    payload = ak_call("breadth")
+    up, dn, fl = int(payload["up"]), int(payload["dn"]), int(payload["flat"])
+    if up + dn + fl <= 0:
+        raise ValueError("AK涨跌家数为0")
+    return up, dn, fl, payload.get("src", "AKShare/新浪全市场")
+
+
+def _limit_counts_via_em():
+    """东财涨停池/跌停池家数 (zt, dt)；取不到返回 (None, None)。
+    被停用（连续黑洞）时直接跳过不发请求，由调用方走 AKShare 兜底。"""
+    if src_skip(SRC_EM_ZTPOOL):
+        return None, None
+    attempts = src_attempts(SRC_EM_ZTPOOL)
+    day = datetime.now().strftime("%Y%m%d")
+
+    def one(path):
+        for attempt in range(attempts):
+            try:
+                url = (f"https://push2ex.eastmoney.com/{path}?ut=7eea3edcaed734bea9cbfc24409ed989"
+                       f"&dpt=wz.ztzt&Pageindex=0&pagesize=1&sort=fbt%3Aasc&date={day}")
+                d = json.loads(em_get(url).decode("utf-8", "ignore"))
+                tc = (d.get("data") or {}).get("tc")
+                if tc is not None:
+                    mark_src_ok(SRC_EM_ZTPOOL)
+                    return int(tc)
+                raise ValueError("涨停池tc为空")
+            except Exception as exc:
+                if attempt < attempts - 1:
+                    time.sleep(0.8)
+                    continue
+                mark_src_fail(SRC_EM_ZTPOOL, exc)
+        return None
+    return one("getTopicZTPool"), one("getTopicDTPool")
+
+
 def _breadth_score(breadth=None):
     """② 赚钱效应分(30)：涨跌家数15 + 涨停/跌停15。
-    breadth=None → 自行取数（东财 → 新浪全市场扫描兜底）；
+    breadth=None → 自行取数（东财 → 新浪全市场扫描 → AKShare 全市场兜底）；
     breadth=(up,dn,flat,src) → 直接用调用方已取到的统计（池链复用本轮扫描，零额外请求）。"""
     score, detail = 0, []
-    # 涨跌家数（主源东财 ulist；push2delay 黑洞时切新浪全市场扫描）
+    # 涨跌家数（主源东财 ulist；push2delay 黑洞时切新浪全市场扫描；再失败切 AKShare）
     up = dn = fl = None
     src = ""
     if breadth:
         up, dn, fl = breadth[0], breadth[1], breadth[2]
         src = breadth[3] if len(breadth) > 3 else "外部传入"
     else:
-        for provider in (_em_breadth_counts, _sina_breadth_counts):
+        breadth_sources = [(SRC_EM_ULIST, _em_breadth_counts), (SRC_SINA_SCAN, _sina_breadth_counts),
+                           (SRC_AK, _ak_breadth_counts)]
+        for name, provider in ordered_sources(breadth_sources):
             try:
                 up, dn, fl, src = provider()
+                mark_src_ok(name)
                 break
-            except Exception:
+            except Exception as exc:
+                mark_src_fail(name, exc)
                 continue
     if up is None:
         score += 8
@@ -608,25 +984,22 @@ def _breadth_score(breadth=None):
         else: s = 0
         score += s
         detail.append(f"涨{up}/跌{dn}/平{fl}(上涨{ratio*100:.0f}%得{s}分·{src})")
-    # 涨停/跌停家数（东财涨停池/跌停池 data.tc，无数据自动回退前一交易日）
-    def pool_count(path):
-        for back in range(1):
-            day = (datetime.now() - timedelta(days=back)).strftime("%Y%m%d")
-            try:
-                url = (f"https://push2ex.eastmoney.com/{path}?ut=7eea3edcaed734bea9cbfc24409ed989"
-                       f"&dpt=wz.ztzt&Pageindex=0&pagesize=1&sort=fbt%3Aasc&date={day}")
-                d = json.loads(em_get(url).decode("utf-8", "ignore"))
-                tc = (d.get("data") or {}).get("tc")
-                if tc is not None:
-                    return int(tc)
-            except Exception:
-                continue
-        return None
-    zt = pool_count("getTopicZTPool")
-    dt = pool_count("getTopicDTPool")
+    # 涨停/跌停家数（东财涨停池/跌停池 data.tc → AKShare 涨跌停股池兜底）
+    zt, dt = _limit_counts_via_em()
+    lim_src = ""
+    if zt is None or dt is None:
+        # 东财涨跌停池两跳都失败 → AKShare 兜底（同一 upstream，但走 akshare 的实现/重试）
+        try:
+            payload = ak_call("limit_counts", datetime.now().strftime("%Y%m%d"))
+            zt, dt = int(payload["zt"]), int(payload["dt"])
+            mark_src_ok(SRC_AK)
+            lim_src = f"·{payload.get('src', 'AKShare')}"
+        except Exception as exc:
+            mark_src_fail(SRC_AK, exc)
+            lim_src = f"(东财+AK均失败:{str(exc)[:60]})"
     if zt is None or dt is None:
         score += 8
-        detail.append("涨停/跌停数据缺失(中性8分)")
+        detail.append(f"涨停/跌停数据缺失(中性8分){lim_src}")
     else:
         net = zt - dt
         if net >= 50: s = 15
@@ -636,7 +1009,7 @@ def _breadth_score(breadth=None):
         elif net >= -10: s = 2
         else: s = 0
         score += s
-        detail.append(f"涨停{zt}/跌停{dt}(净{net:+d}得{s}分)")
+        detail.append(f"涨停{zt}/跌停{dt}(净{net:+d}得{s}分{lim_src})")
     return score, detail
 
 def _volume_score():
@@ -650,6 +1023,12 @@ def _volume_score():
         days = [str(r["day"]) for r in kl]
         vols = [float(r["volume"]) for r in kl]      # 成交量(股)
         closes = [float(r["close"]) for r in kl]
+        # 腾讯日K/AK补的当日 bar 只有成交额没有成交量（volume=0）→ 当日量能视为未取得，
+        # 退到最近完整交易日，绝不把 0 当“缩量”参与评分
+        if vols[-1] <= 0:
+            days, vols, closes = days[:-1], vols[:-1], closes[:-1]
+        if len(vols) < 6 or not any(vols[-5:]):
+            raise ValueError("量能字段为空")
         chgs = [(closes[i] - closes[i - 1]) / closes[i - 1] * 100 for i in range(1, len(closes))]
         now = datetime.now()
         hm = now.hour * 60 + now.minute
@@ -685,20 +1064,48 @@ def _sina_us_change(symbol):
     return float(parts[2])
 
 def _external_score():
-    """④ 外部环境分(20)：隔夜纳指11 + 英伟达9（东财f170=涨跌幅×100；失败切新浪 gb_ 兜底）。"""
+    """④ 外部环境分(20)：隔夜纳指11 + 英伟达9（东财f170=涨跌幅×100；失败切新浪 gb_ 兜底，
+    再失败切 AKShare 新浪美股日线）。
+    口径修正（2026-10-21 实测）：东财 100.NDX 实际是“纳斯达克综合”(与 gb_ixic/.IXIC 同值)，
+    不是纳斯达克100(gb_ndx，当日 -0.13% vs -0.02%)。新浪兜底因此改用 gb_ixic 对齐主源口径，
+    AK 用 .IXIC + NVDA，实测与东财 -0.02%/-0.29% 完全一致。"""
     score, detail = 0, []
     def f170(sec):
         url = f"https://push2delay.eastmoney.com/api/qt/stock/get?secid={sec}&fields=f170,f58"
         d = json.loads(em_get(url, timeout=6).decode("utf-8", "ignore"))
         return d["data"]["f170"] / 100.0
-    def overnight(sec, sina_sym):
-        """返回 (涨跌幅, 来源标签)：东财优先，失败切新浪。"""
+    def overnight(sec, sina_sym, ak_key, em_name, sina_name):
+        """返回 (涨跌幅, 来源标签)：东财 → 新浪 gb_ → AKShare，前两跳按健康度自适应换序。"""
+        order = [n for n, _ in ordered_sources([(em_name, None), (sina_name, None)])]
+        for name in order:
+            if name == em_name:
+                attempts = src_attempts(em_name)
+                for attempt in range(attempts):
+                    try:
+                        val = f170(sec)
+                        mark_src_ok(em_name)
+                        return val, ""
+                    except Exception as exc:
+                        if attempt < attempts - 1:
+                            time.sleep(0.5)
+                            continue
+                        mark_src_fail(em_name, exc)
+            else:
+                try:
+                    val = _sina_us_change(sina_sym)
+                    mark_src_ok(sina_name)
+                    return val, "·新浪"
+                except Exception as exc:
+                    mark_src_fail(sina_name, exc)
         try:
-            return f170(sec), ""
-        except Exception:
-            return _sina_us_change(sina_sym), "·新浪"
+            payload = ak_call("us_overnight")
+            mark_src_ok(SRC_AK)
+            return float(payload[ak_key]), f"·{payload.get('src', 'AKShare')}"
+        except Exception as exc:
+            mark_src_fail(SRC_AK, exc)
+            raise
     try:
-        ndx, tag = overnight("100.NDX", "ndx")
+        ndx, tag = overnight("100.NDX", "ixic", "ndx", SRC_EM_US, SRC_SINA_US)
         s = 11 if ndx >= 1 else 8 if ndx >= 0 else 3 if ndx >= -1 else 0
         score += s
         detail.append(f"纳指{ndx:+.2f}%({s}分{tag})")
@@ -706,7 +1113,7 @@ def _external_score():
         score += 6
         detail.append("纳指缺失(中性6分)")
     try:
-        nvda, tag = overnight("105.NVDA", "nvda")
+        nvda, tag = overnight("105.NVDA", "nvda", "nvda", SRC_EM_US, SRC_SINA_US)
         s = 9 if nvda >= 1 else 6 if nvda >= 0 else 2 if nvda >= -1 else 0
         score += s
         detail.append(f"英伟达{nvda:+.2f}%({s}分{tag})")
@@ -720,16 +1127,21 @@ def market_score(indices=None, breadth=None):
     breadth=(up,dn,flat,src) 可让调用方（池链）复用本轮已拉取的全市场统计，避免二次全量请求。"""
     global MARKET
     MARKET.clear()
+    idx_diag = {}
     if indices is None:
         try:
-            indices = get_indices()
-        except Exception:
+            indices = get_indices(diag=idx_diag)
+        except Exception as exc:
             indices = {}
+            idx_diag["errors"] = [f"get_indices异常:{type(exc).__name__}"]
     t, t_d = _trend_score(indices)
     b, b_d = _breadth_score(breadth)
     v, v_d = _volume_score()
     e, e_d = _external_score()
-    missing = ["指数实时报价缺失"] if not indices else []
+    missing = []
+    if not indices:
+        reason = ";".join(idx_diag.get("errors") or [])
+        missing.append("指数实时报价缺失" + (f"({reason})" if reason else ""))
     for component, details in (("指数趋势", t_d), ("赚钱效应", b_d),
                                ("成交量", v_d), ("外部环境", e_d)):
         for detail in details if isinstance(details, list) else [details]:

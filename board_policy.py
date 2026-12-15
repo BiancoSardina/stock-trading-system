@@ -4,11 +4,15 @@
 ================================================
 2026-10-17 用户要求：取消板块过滤，全 A 股（沪深主板 / 创业板 / 科创板 / 北交所）
 全部进入扫描与股票池，不再只保留沪深主板。
+2026-10-20 用户补充：北交所只在代码层排除（实测对池零贡献、拉低涨跌家数口径真实性），
+报告/日志不标注"不含北交所"，口径不写进结论。
 
 历史背景：此前 basic_filter 用「主板白名单」硬滤 300/301/302、688/689、920，
 理由是"用户未开通创业板/科创板/北交所权限"。现按用户指令解除。
 
-回滚开关：环境变量 BOARD_FILTER=main 可一键恢复旧的主板白名单（只做沪深主板）。
+回滚开关：
+  BOARD_FILTER=main    一键恢复旧的主板白名单（只做沪深主板）
+  EXCLUDE_BJ=0         放开北交所（默认 1=排除，仅代码层生效，不改报告口径）
 
 提供的函数：
   is_allowed(code)        是否允许进入扫描/池（默认 True：全部 A 股）
@@ -28,6 +32,8 @@ BJ_PREFIX = ("920", "43", "83", "87", "88")     # 北交所（920 新号段 + 4x
 NON_A_PREFIX = ("900", "200")
 
 BOARD_FILTER = os.environ.get("BOARD_FILTER", "all").strip().lower()
+# 2026-10-20 用户指令：北交所在代码层排除（默认开启，报告口径不标注）。
+EXCLUDE_BJ = os.environ.get("EXCLUDE_BJ", "1").strip().lower() not in ("0", "false", "no", "off")
 
 
 def is_main_board(code):
@@ -40,11 +46,17 @@ def is_bj(code):
 
 
 def is_allowed(code):
-    """是否允许进入扫描/股票池。默认放开全部 A 股。"""
+    """是否允许进入扫描/股票池。
+
+    默认放开全部 A 股，但 2026-10-20 起北交所按代码排除（EXCLUDE_BJ 开关，
+    默认开启；实测北交所 348 只对池零贡献、且拉偏涨跌家数口径 6.5%）。
+    """
     code = str(code)
     if len(code) != 6 or not code.isdigit():
         return False
     if code.startswith(NON_A_PREFIX):
+        return False
+    if EXCLUDE_BJ and is_bj(code):
         return False
     if BOARD_FILTER == "main":       # 回滚开关
         return is_main_board(code)
