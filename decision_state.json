@@ -8,9 +8,9 @@
     "cost": 0,
     "highest_price": 4.643,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "C",
-    "score": 40.0,
+    "score": 39.0,
     "position_key": []
   },
   "588000": {
@@ -22,9 +22,9 @@
     "cost": 0,
     "highest_price": 1.705,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "C",
-    "score": 46.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 30.0,
     "position_key": []
   },
   "159732": {
@@ -36,9 +36,9 @@
     "cost": 0,
     "highest_price": 1.341,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "C",
-    "score": 35.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 18.0,
     "position_key": []
   },
   "518880": {
@@ -50,9 +50,9 @@
     "cost": 0,
     "highest_price": 9.106,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "B",
-    "score": 61.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 17.0,
     "position_key": []
   },
   "159516": {
@@ -64,9 +64,9 @@
     "cost": 0.841,
     "highest_price": 0.841,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "C",
-    "score": 48.0,
+    "score": 45.0,
     "position_key": []
   },
   "515880": {
@@ -78,9 +78,9 @@
     "cost": 0.913,
     "highest_price": 0.913,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "A",
-    "score": 73.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 25.0,
     "position_key": []
   },
   "159858": {
@@ -92,9 +92,9 @@
     "cost": 0.645,
     "highest_price": 0.679,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 33.0,
+    "score": 32.0,
     "position_key": []
   },
   "512400": {
@@ -106,9 +106,9 @@
     "cost": 0,
     "highest_price": 1.906,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "C",
-    "score": 36.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 15.0,
     "position_key": []
   },
   "515220": {
@@ -120,9 +120,9 @@
     "cost": 0,
     "highest_price": 1.31,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "B",
-    "score": 59.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 26.0,
     "position_key": []
   },
   "512170": {
@@ -134,9 +134,9 @@
     "cost": 0.355,
     "highest_price": 0.355,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "B",
-    "score": 55.0,
+    "date": "2026-11-23",
+    "grade": "C",
+    "score": 47.0,
     "position_key": []
   },
   "513180": {
@@ -148,9 +148,9 @@
     "cost": 0,
     "highest_price": 0.57,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 33.0,
+    "score": 21.0,
     "position_key": []
   },
   "510880": {
@@ -162,9 +162,9 @@
     "cost": 0,
     "highest_price": 3.465,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "B",
-    "score": 61.0,
+    "score": 63.0,
     "position_key": []
   },
   "512100": {
@@ -176,9 +176,9 @@
     "cost": 0,
     "highest_price": 3.123,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "B",
-    "score": 58.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 16.0,
     "position_key": []
   },
   "159869": {
@@ -190,9 +190,9 @@
     "cost": 0,
     "highest_price": 1.15,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "B",
-    "score": 52.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 18.0,
     "position_key": []
   },
   "002970": {
@@ -204,9 +204,9 @@
     "cost": 0,
     "highest_price": 51.51,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 14.0,
+    "score": 18.0,
     "position_key": []
   },
   "600276": {
@@ -231,9 +231,9 @@
     "cost": 0,
     "highest_price": 12.52,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 23.0,
+    "score": 25.0,
     "position_key": []
   },
   "600089": {
@@ -258,9 +258,9 @@
     "cost": 0,
     "highest_price": 38.86,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 17.0,
+    "score": 14.0,
     "position_key": []
   },
   "601869": {
@@ -298,9 +298,9 @@
     "cost": 0,
     "highest_price": 59.33,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 30.0,
+    "score": 22.0,
     "position_key": []
   },
   "603296": {
@@ -312,9 +312,9 @@
     "cost": 0,
     "highest_price": 78.25,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "C",
-    "score": 46.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 18.0,
     "position_key": []
   },
   "002842": {
@@ -326,9 +326,9 @@
     "cost": 0,
     "highest_price": 35.64,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 28.0,
+    "score": 19.0,
     "position_key": []
   },
   "002181": {
@@ -340,9 +340,9 @@
     "cost": 0,
     "highest_price": 10.19,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "A",
-    "score": 71.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 32.0,
     "position_key": []
   },
   "600118": {
@@ -354,9 +354,9 @@
     "cost": 0,
     "highest_price": 58.17,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 28.0,
+    "score": 20.0,
     "position_key": []
   },
   "600535": {
@@ -485,9 +485,9 @@
     "cost": 1.009,
     "highest_price": 1.009,
     "today_bought": 0,
-    "date": "2026-09-16",
+    "date": "2026-11-23",
     "grade": "D",
-    "score": 29.0,
+    "score": 19.0,
     "position_key": []
   },
   "600048": {
@@ -512,9 +512,9 @@
     "cost": 42.076,
     "highest_price": 45.22,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "A",
-    "score": 78.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 25.0,
     "position_key": []
   },
   "000783": {
@@ -617,9 +617,9 @@
     "cost": 2.679,
     "highest_price": 2.679,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "C",
-    "score": 43.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 29.0,
     "position_key": []
   },
   "600301": {
@@ -631,9 +631,9 @@
     "cost": 51.0,
     "highest_price": 51.0,
     "today_bought": 0,
-    "date": "2026-09-09",
+    "date": "2026-11-23",
     "grade": "C",
-    "score": 35.0,
+    "score": 47.0,
     "position_key": []
   },
   "002493": {
@@ -710,9 +710,9 @@
     "cost": 16.437,
     "highest_price": 16.437,
     "today_bought": 0,
-    "date": "2026-09-16",
-    "grade": "C",
-    "score": 39.0,
+    "date": "2026-11-23",
+    "grade": "D",
+    "score": 22.0,
     "position_key": []
   },
   "600196": {
