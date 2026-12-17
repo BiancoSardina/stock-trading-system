@@ -1,0 +1,1549 @@
+{
+  "mode": "正式",
+  "batch_id": "20261217113044_f91f47f2",
+  "scan_metrics": {
+    "source_count": 5581,
+    "basic_count": 5024,
+    "candidate_count": 3898,
+    "processed": 3898,
+    "success": 133,
+    "failed": 4,
+    "excluded": 3761,
+    "complete": true,
+    "cache": {
+      "hits": 1,
+      "misses": 3901,
+      "write_failures": 0
+    },
+    "scan_seconds": 140.44,
+    "elapsed_seconds": 239.24,
+    "remaining_seconds": 1900.7,
+    "estimated_remaining_seconds": 0.0,
+    "short_history": 10
+  },
+  "score_basis": "startup/v1",
+  "date": "2026-12-17",
+  "market_status": "A",
+  "market_score": 80,
+  "generated_at": "2026-12-17 11:34:43",
+  "data_ok": true,
+  "source_count": 5581,
+  "scored_count": 3898,
+  "core_pool": [
+    {
+      "code": "600522",
+      "name": "中天科技",
+      "stock_score": 100,
+      "level": "core",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 52,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 22.22,
+          "entry_high": 22.77,
+          "stop": 21.66,
+          "target": 24.9,
+          "min_price_rr": 1.5,
+          "price_rr": 1.842,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 21.94,
+          "pivot": 24.9,
+          "stop": 21.66,
+          "atr": 1.1107,
+          "width_pct": 6.61,
+          "volume_ratio_5v5": 0.757,
+          "drawdown_pct": -40.36,
+          "rs5": 1.6802597737867964,
+          "previous_rs5": -7.3713371166343356
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:28",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 2481110532.4,
+      "total_score": 99.2,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 2.29,
+        "distance_ma20": 0.25,
+        "rsi14": 49.0,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 2.29,
+      "price": 22.8,
+      "levels": {
+        "ma5": 22.724,
+        "ma10": 22.746,
+        "ma20": 22.743,
+        "ma60": 25.943,
+        "ma60_slope": -3.58,
+        "atr14": 1.0043,
+        "support": 21.94,
+        "resistance": 24.9,
+        "stop": 21.66
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "通信设备",
+      "industry_score": 95,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业95分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "300024",
+      "name": "机器人",
+      "stock_score": 100,
+      "level": "core",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 74,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "整理启动型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 12.83,
+          "entry_high": 12.98,
+          "stop": 12.59,
+          "target": 13.59,
+          "min_price_rr": 1.5,
+          "price_rr": 0.37,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 12.71,
+          "pivot": 13.59,
+          "stop": 12.59,
+          "atr": 0.4493,
+          "width_pct": 5.74,
+          "volume_ratio_5v5": 0.966,
+          "drawdown_pct": -6.22,
+          "rs5": 3.223973516792078,
+          "previous_rs5": -1.3816099543676574
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:49",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 289548348.77,
+      "total_score": 97.8,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 7.07,
+        "distance_ma20": 3.34,
+        "rsi14": 56.0,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": true,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 7.07,
+      "price": 13.32,
+      "levels": {
+        "ma5": 13.158,
+        "ma10": 13.012,
+        "ma20": 12.889,
+        "ma60": 13.003,
+        "ma60_slope": -0.04,
+        "atr14": 0.4071,
+        "support": 12.71,
+        "resistance": 13.59,
+        "stop": 12.59
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "自动化设备",
+      "industry_score": 85,
+      "reason": [
+        "整理启动型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业85分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间"
+      ],
+      "first_seen": "2026-12-16",
+      "days_in_pool": 2,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "600499",
+      "name": "科达制造",
+      "stock_score": 100,
+      "level": "core",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 72,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "整理启动型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 12.94,
+          "entry_high": 13.13,
+          "stop": 12.7,
+          "target": 13.79,
+          "min_price_rr": 1.5,
+          "price_rr": 0.73,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 12.82,
+          "pivot": 13.79,
+          "stop": 12.7,
+          "atr": 0.4479,
+          "width_pct": 7.57,
+          "volume_ratio_5v5": 0.731,
+          "drawdown_pct": -1.29,
+          "rs5": 6.533362640134699,
+          "previous_rs5": 4.491117318359605
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:49",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 361752055.46,
+      "total_score": 97.8,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 9.44,
+        "distance_ma20": 4.04,
+        "rsi14": 55.7,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": true,
+        "ma20_gt_ma60": true
+      },
+      "chg20": 9.44,
+      "price": 13.33,
+      "levels": {
+        "ma5": 13.444,
+        "ma10": 13.185,
+        "ma20": 12.812,
+        "ma60": 11.751,
+        "ma60_slope": -0.58,
+        "atr14": 0.4264,
+        "support": 12.82,
+        "resistance": 13.79,
+        "stop": 12.7
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "专用设备",
+      "industry_score": 85,
+      "reason": [
+        "整理启动型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业85分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "300975",
+      "name": "商络电子",
+      "stock_score": 100,
+      "level": "core",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 52,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 17.29,
+          "entry_high": 17.72,
+          "stop": 16.77,
+          "target": 19.16,
+          "min_price_rr": 1.5,
+          "price_rr": 1.439,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 17.03,
+          "pivot": 19.16,
+          "stop": 16.77,
+          "atr": 1.0029,
+          "width_pct": 7.75,
+          "volume_ratio_5v5": 0.848,
+          "drawdown_pct": -36.07,
+          "rs5": 2.239318106364141,
+          "previous_rs5": -5.818147857359257
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:54",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 437660643.9,
+      "total_score": 97.0,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 5.53,
+        "distance_ma20": 2.09,
+        "rsi14": 54.3,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 5.53,
+      "price": 17.75,
+      "levels": {
+        "ma5": 17.774,
+        "ma10": 17.688,
+        "ma20": 17.387,
+        "ma60": 19.668,
+        "ma60_slope": -3.22,
+        "atr14": 0.8907,
+        "support": 17.03,
+        "resistance": 19.16,
+        "stop": 16.77
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "元件",
+      "industry_score": 80,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业80分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "000725",
+      "name": "京东方Ａ",
+      "stock_score": 100,
+      "level": "core",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 40,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 4.34,
+          "entry_high": 4.38,
+          "stop": 4.26,
+          "target": 4.56,
+          "min_price_rr": 1.5,
+          "price_rr": 2.0,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 4.3,
+          "pivot": 4.56,
+          "stop": 4.26,
+          "atr": 0.1493,
+          "width_pct": 2.79,
+          "volume_ratio_5v5": 0.655,
+          "drawdown_pct": -31.06,
+          "rs5": 0.35575646252851145,
+          "previous_rs5": -4.130716742775775
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:29",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 3506737254.12,
+      "total_score": 96.2,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 0.69,
+        "distance_ma20": -2.04,
+        "rsi14": 27.1,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": false,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 0.69,
+      "price": 4.36,
+      "levels": {
+        "ma5": 4.364,
+        "ma10": 4.359,
+        "ma20": 4.451,
+        "ma60": 4.819,
+        "ma60_slope": -1.7,
+        "atr14": 0.1179,
+        "support": 4.3,
+        "resistance": 4.56,
+        "stop": 4.26
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "光学光电子",
+      "industry_score": 75,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业75分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    }
+  ],
+  "watch_pool": [
+    {
+      "code": "603938",
+      "name": "三孚股份",
+      "stock_score": 100,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 48,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 27.69,
+          "entry_high": 28.44,
+          "stop": 26.93,
+          "target": 31.59,
+          "min_price_rr": 1.5,
+          "price_rr": 2.377,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 27.31,
+          "pivot": 31.59,
+          "stop": 26.93,
+          "atr": 1.5093,
+          "width_pct": 7.4,
+          "volume_ratio_5v5": 0.654,
+          "drawdown_pct": -48.2,
+          "rs5": 2.3586176928575564,
+          "previous_rs5": -6.218517233135412
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:33:25",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 211835097.48,
+      "total_score": 95.7,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 1.91,
+        "distance_ma20": 1.09,
+        "rsi14": 53.8,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 1.91,
+      "price": 28.31,
+      "levels": {
+        "ma5": 28.47,
+        "ma10": 28.267,
+        "ma20": 28.004,
+        "ma60": 33.409,
+        "ma60_slope": -5.1,
+        "atr14": 1.3836,
+        "support": 27.31,
+        "resistance": 31.59,
+        "stop": 26.93
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "化学原料",
+      "industry_score": 71,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业71分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "300803",
+      "name": "指南针",
+      "stock_score": 100,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 51,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 43.99,
+          "entry_high": 44.22,
+          "stop": 42.81,
+          "target": 46.35,
+          "min_price_rr": 1.5,
+          "price_rr": 1.226,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 43.4,
+          "pivot": 46.35,
+          "stop": 42.81,
+          "atr": 2.3307,
+          "width_pct": 5.28,
+          "volume_ratio_5v5": 0.809,
+          "drawdown_pct": -46.72,
+          "rs5": 2.384808802855931,
+          "previous_rs5": -3.5592021352645498
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:40",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 1011553917.8,
+      "total_score": 95.5,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 7.07,
+        "distance_ma20": 1.72,
+        "rsi14": 41.1,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 7.07,
+      "price": 44.4,
+      "levels": {
+        "ma5": 44.192,
+        "ma10": 43.998,
+        "ma20": 43.648,
+        "ma60": 48.764,
+        "ma60_slope": -5.77,
+        "atr14": 1.83,
+        "support": 43.4,
+        "resistance": 46.35,
+        "stop": 42.81
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "软件开发",
+      "industry_score": 70,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业70分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间"
+      ],
+      "first_seen": "2026-12-16",
+      "days_in_pool": 2,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "603131",
+      "name": "上海沪工",
+      "stock_score": 95,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 59,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 95,
+        "factors": {
+          "trend": 20,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 13.17,
+          "entry_high": 13.43,
+          "stop": 12.79,
+          "target": 14.4,
+          "min_price_rr": 1.5,
+          "price_rr": 1.333,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 12.98,
+          "pivot": 14.4,
+          "stop": 12.79,
+          "atr": 0.725,
+          "width_pct": 5.16,
+          "volume_ratio_5v5": 0.518,
+          "drawdown_pct": -31.12,
+          "rs5": 0.28062498243836,
+          "previous_rs5": -6.161955307338718
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:33:14",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 273800822.86,
+      "total_score": 95.0,
+      "factor": {
+        "trend": 20,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 6.73,
+        "distance_ma20": 0.4,
+        "rsi14": 44.2,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 6.73,
+      "price": 13.48,
+      "levels": {
+        "ma5": 13.336,
+        "ma10": 13.296,
+        "ma20": 13.426,
+        "ma60": 14.123,
+        "ma60_slope": -0.28,
+        "atr14": 0.6321,
+        "support": 12.98,
+        "resistance": 14.4,
+        "stop": 12.79
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "通用设备",
+      "industry_score": 95,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业95分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "301219",
+      "name": "腾远钴业",
+      "stock_score": 100,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 40,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 31.53,
+          "entry_high": 32.46,
+          "stop": 30.59,
+          "target": 36.19,
+          "min_price_rr": 1.5,
+          "price_rr": 3.956,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 31.06,
+          "pivot": 36.19,
+          "stop": 30.59,
+          "atr": 1.8686,
+          "width_pct": 6.18,
+          "volume_ratio_5v5": 0.682,
+          "drawdown_pct": -24.34,
+          "rs5": 1.4010526297758896,
+          "previous_rs5": -10.899885755124606
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:33:10",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 379614414.53,
+      "total_score": 94.2,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 8.04,
+        "distance_ma20": -1.97,
+        "rsi14": 40.9,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": false,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 8.04,
+      "price": 31.72,
+      "levels": {
+        "ma5": 31.832,
+        "ma10": 31.939,
+        "ma20": 32.359,
+        "ma60": 34.551,
+        "ma60_slope": -2.24,
+        "atr14": 1.6636,
+        "support": 31.06,
+        "resistance": 36.19,
+        "stop": 30.59
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "能源金属",
+      "industry_score": 61,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业61分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "000973",
+      "name": "佛塑科技",
+      "stock_score": 95,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 43,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 95,
+        "factors": {
+          "trend": 20,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 9.1,
+          "entry_high": 9.16,
+          "stop": 8.94,
+          "target": 9.5,
+          "min_price_rr": 1.5,
+          "price_rr": 1.154,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 9.02,
+          "pivot": 9.5,
+          "stop": 8.94,
+          "atr": 0.3179,
+          "width_pct": 3.55,
+          "volume_ratio_5v5": 0.978,
+          "drawdown_pct": -25.69,
+          "rs5": 0.9022045499601838,
+          "previous_rs5": -1.2479201147954755
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:33:23",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 200773706.1,
+      "total_score": 93.7,
+      "factor": {
+        "trend": 20,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": -2.23,
+        "distance_ma20": 0.94,
+        "rsi14": 57.1,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": -2.23,
+      "price": 9.2,
+      "levels": {
+        "ma5": 9.2,
+        "ma10": 9.119,
+        "ma20": 9.114,
+        "ma60": 10.377,
+        "ma60_slope": -2.04,
+        "atr14": 0.2843,
+        "support": 9.02,
+        "resistance": 9.5,
+        "stop": 8.94
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "塑料",
+      "industry_score": 86,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业86分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "603290",
+      "name": "斯达半导",
+      "stock_score": 95,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 44,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 95,
+        "factors": {
+          "trend": 20,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 64.45,
+          "entry_high": 65.36,
+          "stop": 62.95,
+          "target": 68.99,
+          "min_price_rr": 1.5,
+          "price_rr": 0.814,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 63.7,
+          "pivot": 68.99,
+          "stop": 62.95,
+          "atr": 2.99,
+          "width_pct": 6.77,
+          "volume_ratio_5v5": 0.714,
+          "drawdown_pct": -25.94,
+          "rs5": 1.8317150748231037,
+          "previous_rs5": -0.6519538426890903
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:33:13",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 232945103.68,
+      "total_score": 93.5,
+      "factor": {
+        "trend": 20,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": -1.22,
+        "distance_ma20": 2.42,
+        "rsi14": 57.8,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": -1.22,
+      "price": 66.28,
+      "levels": {
+        "ma5": 66.072,
+        "ma10": 65.689,
+        "ma20": 64.714,
+        "ma60": 70.767,
+        "ma60_slope": -1.99,
+        "atr14": 2.6714,
+        "support": 63.7,
+        "resistance": 68.99,
+        "stop": 62.95
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "半导体",
+      "industry_score": 85,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业85分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "600176",
+      "name": "中国巨石",
+      "stock_score": 100,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 55,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "超跌企稳型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 28.07,
+          "entry_high": 28.86,
+          "stop": 27.25,
+          "target": 31.97,
+          "min_price_rr": 1.5,
+          "price_rr": 2.659,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 27.66,
+          "pivot": 31.97,
+          "stop": 27.25,
+          "atr": 1.6093,
+          "width_pct": 7.56,
+          "volume_ratio_5v5": 0.775,
+          "drawdown_pct": -44.7,
+          "rs5": 1.9554720686429827,
+          "previous_rs5": -9.807295380053105
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:26",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 3743490145.19,
+      "total_score": 93.2,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": 6.1,
+        "distance_ma20": 0.11,
+        "rsi14": 50.6,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": true,
+        "above_ma60": false,
+        "ma20_gt_ma60": false
+      },
+      "chg20": 6.1,
+      "price": 28.54,
+      "levels": {
+        "ma5": 28.628,
+        "ma10": 28.596,
+        "ma20": 28.508,
+        "ma60": 32.11,
+        "ma60_slope": -4.21,
+        "atr14": 1.4507,
+        "support": 27.66,
+        "resistance": 31.97,
+        "stop": 27.25
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "玻璃玻纤",
+      "industry_score": 55,
+      "reason": [
+        "超跌企稳型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业55分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    },
+    {
+      "code": "601088",
+      "name": "中国神华",
+      "stock_score": 100,
+      "level": "watch",
+      "grade": "S",
+      "score_basis": "startup/v1",
+      "strength_score": 46,
+      "opportunity": {
+        "version": "startup/v1",
+        "candidate": true,
+        "setup": "整理启动型",
+        "score": 100,
+        "factors": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "status": "候选待确认",
+        "plan": {
+          "mode": "支撑附近转强",
+          "entry_low": 49.13,
+          "entry_high": 49.37,
+          "stop": 48.51,
+          "target": 50.68,
+          "min_price_rr": 1.5,
+          "price_rr": 0.456,
+          "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+          "valid_on": "2026-12-17"
+        },
+        "triggered": false,
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "limitations": [
+          "日线与报价快照不证明分钟级企稳；不预测涨停",
+          "价格盈亏比未扣手续费及滑点；不含下单数量"
+        ],
+        "analysis_only": true,
+        "evidence": {
+          "as_of": "2026-12-16",
+          "support": 48.82,
+          "pivot": 50.68,
+          "stop": 48.51,
+          "atr": 1.2014,
+          "width_pct": 3.81,
+          "volume_ratio_5v5": 1.176,
+          "drawdown_pct": -4.98,
+          "rs5": 1.2978290221597022,
+          "previous_rs5": 1.2734110809350607
+        }
+      },
+      "buy_state": {
+        "state": "等待",
+        "reasons": [
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+        "off_session": true,
+        "as_of": "2026-12-17 11:32:32",
+        "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+      },
+      "historical_amount_20": 1713810711.8,
+      "total_score": 93.2,
+      "factor": {
+        "trend": 25,
+        "momentum": 20,
+        "capital": 20,
+        "rs": 15,
+        "risk": 20
+      },
+      "position": {
+        "rise20": -1.61,
+        "distance_ma20": -0.78,
+        "rsi14": 42.7,
+        "deduct": 0,
+        "reasons": []
+      },
+      "trend": {
+        "above_ma20": false,
+        "above_ma60": true,
+        "ma20_gt_ma60": true
+      },
+      "chg20": -1.61,
+      "price": 50.0,
+      "levels": {
+        "ma5": 50.066,
+        "ma10": 49.87,
+        "ma20": 50.394,
+        "ma60": 49.762,
+        "ma60_slope": 0.48,
+        "atr14": 1.0321,
+        "support": 48.82,
+        "resistance": 50.68,
+        "stop": 48.51
+      },
+      "quote_time": "2026-12-17 11:30:00",
+      "industry": "煤炭开采",
+      "industry_score": 55,
+      "reason": [
+        "整理启动型",
+        "启动潜力与位置评分，不以放量大涨为前提",
+        "行业55分",
+        "候选待确认",
+        "非连续交易时段，仅生成预案",
+        "现价不在条件买入区间，不随现价上移区间",
+        "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+      ],
+      "first_seen": "2026-12-17",
+      "days_in_pool": 1,
+      "last_evaluated": "2026-12-17"
+    }
+  ]
+}
