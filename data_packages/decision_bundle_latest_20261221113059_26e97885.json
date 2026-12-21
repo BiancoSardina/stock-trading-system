@@ -1,0 +1,1615 @@
+{
+  "schema": "external-ai-decision-bundle/v1",
+  "batch_id": "20261221113059_26e97885",
+  "generated_at": "2026-12-21 11:36:22",
+  "valid_until": "2026-12-22 11:36:22",
+  "integrity": {
+    "pool_data_ok": true,
+    "analysis_only": true,
+    "local_ai_called": false
+  },
+  "market": {
+    "date": "2026-12-21",
+    "generated_at": "2026-12-21 11:35:48",
+    "market_status": "A",
+    "market_score": 90
+  },
+  "stock_pool": {
+    "core_pool": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "stock_score": 100,
+        "level": "core",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 66,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 40.0,
+            "entry_high": 40.51,
+            "stop": 39.22,
+            "target": 42.46,
+            "min_price_rr": 1.5,
+            "price_rr": 1.531,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 39.61,
+            "pivot": 42.46,
+            "stop": 39.22,
+            "atr": 1.5279,
+            "width_pct": 5.35,
+            "volume_ratio_5v5": 0.507,
+            "drawdown_pct": -30.84,
+            "rs5": 4.306137813785826,
+            "previous_rs5": 0.9082831445085926
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:06",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 11985557536.19,
+        "total_score": 99.2,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 12.81,
+          "distance_ma20": 3.75,
+          "rsi14": 57.1,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 12.81,
+        "price": 40.5,
+        "levels": {
+          "ma5": 40.54,
+          "ma10": 40.532,
+          "ma20": 39.037,
+          "ma60": 42.616,
+          "ma60_slope": -2.67,
+          "atr14": 1.4721,
+          "support": 39.61,
+          "resistance": 42.46,
+          "stop": 39.22
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "半导体",
+        "industry_score": 95,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业95分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "600415",
+        "name": "小商品城",
+        "stock_score": 100,
+        "level": "core",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 73,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "整理启动型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 12.21,
+            "entry_high": 12.32,
+            "stop": 12.03,
+            "target": 12.77,
+            "min_price_rr": 1.5,
+            "price_rr": 1.0,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 12.12,
+            "pivot": 12.77,
+            "stop": 12.03,
+            "atr": 0.3357,
+            "width_pct": 5.36,
+            "volume_ratio_5v5": 0.809,
+            "drawdown_pct": -1.25,
+            "rs5": 3.7033073053846732,
+            "previous_rs5": -0.20554380243236192
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:38",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 464873597.2,
+        "total_score": 98.7,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 1.64,
+          "distance_ma20": 1.8,
+          "rsi14": 61.1,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": true,
+          "ma20_gt_ma60": true
+        },
+        "chg20": 1.64,
+        "price": 12.4,
+        "levels": {
+          "ma5": 12.452,
+          "ma10": 12.38,
+          "ma20": 12.181,
+          "ma60": 11.737,
+          "ma60_slope": 0.5,
+          "atr14": 0.3429,
+          "support": 12.12,
+          "resistance": 12.77,
+          "stop": 12.03
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "一般零售",
+        "industry_score": 91,
+        "reason": [
+          "整理启动型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业91分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "000970",
+        "name": "中科三环",
+        "stock_score": 100,
+        "level": "core",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 55,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": null,
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "历史压力空间不足，暂无合格买入区间"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 8.92,
+            "pivot": 9.34,
+            "stop": 8.83,
+            "atr": 0.3271,
+            "width_pct": 4.71,
+            "volume_ratio_5v5": 0.926,
+            "drawdown_pct": -23.08,
+            "rs5": 2.4975018749426314,
+            "previous_rs5": 1.5367557596289272
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "历史压力空间不足，暂无合格买入区间"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:34:06",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 201494235.7,
+        "total_score": 98.5,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 3.08,
+          "distance_ma20": 4.16,
+          "rsi14": 40.6,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 3.08,
+        "price": 9.36,
+        "levels": {
+          "ma5": 9.186,
+          "ma10": 9.072,
+          "ma20": 8.986,
+          "ma60": 9.958,
+          "ma60_slope": -1.74,
+          "atr14": 0.2736,
+          "support": 8.92,
+          "resistance": 9.34,
+          "stop": 8.83
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "金属新材料",
+        "industry_score": 90,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业90分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "历史压力空间不足，暂无合格买入区间"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "002138",
+        "name": "顺络电子",
+        "stock_score": 100,
+        "level": "core",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 41,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 36.02,
+            "entry_high": 36.33,
+            "stop": 35.28,
+            "target": 37.93,
+            "min_price_rr": 1.5,
+            "price_rr": 0.559,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 35.65,
+            "pivot": 37.93,
+            "stop": 35.28,
+            "atr": 1.46,
+            "width_pct": 6.4,
+            "volume_ratio_5v5": 0.761,
+            "drawdown_pct": -34.84,
+            "rs5": 1.2847822270443676,
+            "previous_rs5": -4.079367905067288
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:32",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 650523880.93,
+        "total_score": 97.8,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 2.15,
+          "distance_ma20": -0.85,
+          "rsi14": 34.6,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": false,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 2.15,
+        "price": 36.98,
+        "levels": {
+          "ma5": 36.61,
+          "ma10": 36.495,
+          "ma20": 37.296,
+          "ma60": 40.288,
+          "ma60_slope": -2.8,
+          "atr14": 1.3829,
+          "support": 35.65,
+          "resistance": 37.93,
+          "stop": 35.28
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "元件",
+        "industry_score": 85,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业85分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "601216",
+        "name": "君正集团",
+        "stock_score": 100,
+        "level": "core",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 77,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "整理启动型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 4.78,
+            "entry_high": 4.83,
+            "stop": 4.7,
+            "target": 5.03,
+            "min_price_rr": 1.5,
+            "price_rr": 0.1,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 4.74,
+            "pivot": 5.03,
+            "stop": 4.7,
+            "atr": 0.1314,
+            "width_pct": 6.12,
+            "volume_ratio_5v5": 0.787,
+            "drawdown_pct": -0.4,
+            "rs5": 6.853604898458842,
+            "previous_rs5": -2.166560013682528
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:52",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 352571800.76,
+        "total_score": 97.8,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 8.23,
+          "distance_ma20": 3.41,
+          "rsi14": 64.0,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": true,
+          "ma20_gt_ma60": true
+        },
+        "chg20": 8.23,
+        "price": 5.0,
+        "levels": {
+          "ma5": 4.964,
+          "ma10": 4.924,
+          "ma20": 4.835,
+          "ma60": 4.698,
+          "ma60_slope": 0.53,
+          "atr14": 0.1271,
+          "support": 4.74,
+          "resistance": 5.03,
+          "stop": 4.7
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "化学原料",
+        "industry_score": 85,
+        "reason": [
+          "整理启动型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业85分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      }
+    ],
+    "watch_pool": [
+      {
+        "code": "601958",
+        "name": "金钼股份",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 51,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 15.74,
+            "entry_high": 15.92,
+            "stop": 15.42,
+            "target": 16.68,
+            "min_price_rr": 1.5,
+            "price_rr": 0.4,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 15.58,
+            "pivot": 16.68,
+            "stop": 15.42,
+            "atr": 0.6264,
+            "width_pct": 7.06,
+            "volume_ratio_5v5": 0.961,
+            "drawdown_pct": -23.1,
+            "rs5": 2.894395057532473,
+            "previous_rs5": 2.3541069686474847
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:43",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 489413334.0,
+        "total_score": 97.2,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 3.88,
+          "distance_ma20": 2.88,
+          "rsi14": 49.1,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 3.88,
+        "price": 16.32,
+        "levels": {
+          "ma5": 16.108,
+          "ma10": 16.121,
+          "ma20": 15.863,
+          "ma60": 17.009,
+          "ma60_slope": -2.01,
+          "atr14": 0.58,
+          "support": 15.58,
+          "resistance": 16.68,
+          "stop": 15.42
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "小金属",
+        "industry_score": 81,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业81分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "002415",
+        "name": "海康威视",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 75,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "整理启动型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 35.09,
+            "entry_high": 35.33,
+            "stop": 34.73,
+            "target": 36.25,
+            "min_price_rr": 1.5,
+            "price_rr": 0.535,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 34.91,
+            "pivot": 36.25,
+            "stop": 34.73,
+            "atr": 0.7,
+            "width_pct": 3.84,
+            "volume_ratio_5v5": 0.838,
+            "drawdown_pct": -1.38,
+            "rs5": 3.046819389545685,
+            "previous_rs5": 2.3687888659442047
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:16",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 1619942788.41,
+        "total_score": 97.0,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 1.62,
+          "distance_ma20": 2.59,
+          "rsi14": 66.5,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": true,
+          "ma20_gt_ma60": true
+        },
+        "chg20": 1.62,
+        "price": 35.72,
+        "levels": {
+          "ma5": 35.766,
+          "ma10": 35.489,
+          "ma20": 34.817,
+          "ma60": 34.277,
+          "ma60_slope": 0.73,
+          "atr14": 0.6786,
+          "support": 34.91,
+          "resistance": 36.25,
+          "stop": 34.73
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "计算机设备",
+        "industry_score": 80,
+        "reason": [
+          "整理启动型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业80分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "000426",
+        "name": "兴业银锡",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 53,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 21.25,
+            "entry_high": 21.52,
+            "stop": 20.67,
+            "target": 22.8,
+            "min_price_rr": 1.5,
+            "price_rr": 1.958,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 20.96,
+            "pivot": 22.8,
+            "stop": 20.67,
+            "atr": 1.1371,
+            "width_pct": 6.68,
+            "volume_ratio_5v5": 0.523,
+            "drawdown_pct": -39.9,
+            "rs5": 3.750683184114967,
+            "previous_rs5": 1.6635739035230301
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:17",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 1493883932.91,
+        "total_score": 96.4,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 8.85,
+          "distance_ma20": 1.94,
+          "rsi14": 51.1,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 8.85,
+        "price": 21.39,
+        "levels": {
+          "ma5": 21.62,
+          "ma10": 21.63,
+          "ma20": 20.983,
+          "ma60": 24.788,
+          "ma60_slope": -4.46,
+          "atr14": 1.1271,
+          "support": 20.96,
+          "resistance": 22.8,
+          "stop": 20.67
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "工业金属",
+        "industry_score": 76,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业76分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "601117",
+        "name": "中国化学",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 72,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "整理启动型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 7.09,
+            "entry_high": 7.12,
+            "stop": 7.01,
+            "target": 7.29,
+            "min_price_rr": 1.5,
+            "price_rr": 0.217,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 7.05,
+            "pivot": 7.29,
+            "stop": 7.01,
+            "atr": 0.14,
+            "width_pct": 3.4,
+            "volume_ratio_5v5": 0.947,
+            "drawdown_pct": -2.17,
+            "rs5": 2.818315409641936,
+            "previous_rs5": 0.14092581989932906
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:39",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 420843901.91,
+        "total_score": 96.2,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 2.84,
+          "distance_ma20": 2.42,
+          "rsi14": 59.0,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": true,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 2.84,
+        "price": 7.24,
+        "levels": {
+          "ma5": 7.208,
+          "ma10": 7.148,
+          "ma20": 7.069,
+          "ma60": 7.097,
+          "ma60_slope": 0.01,
+          "atr14": 0.1357,
+          "support": 7.05,
+          "resistance": 7.29,
+          "stop": 7.01
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "专业工程",
+        "industry_score": 75,
+        "reason": [
+          "整理启动型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业75分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "002155",
+        "name": "湖南黄金",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 49,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 17.87,
+            "entry_high": 17.99,
+            "stop": 17.53,
+            "target": 18.7,
+            "min_price_rr": 1.5,
+            "price_rr": 2.25,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 17.7,
+            "pivot": 18.7,
+            "stop": 17.53,
+            "atr": 0.6779,
+            "width_pct": 4.86,
+            "volume_ratio_5v5": 0.61,
+            "drawdown_pct": -29.87,
+            "rs5": 4.016402358837857,
+            "previous_rs5": 1.5094558406032688
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:24",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 677314293.99,
+        "total_score": 95.7,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 2.17,
+          "distance_ma20": 0.69,
+          "rsi14": 51.3,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 2.17,
+        "price": 17.89,
+        "levels": {
+          "ma5": 18.174,
+          "ma10": 18.156,
+          "ma20": 17.768,
+          "ma60": 19.732,
+          "ma60_slope": -3.35,
+          "atr14": 0.6743,
+          "support": 17.7,
+          "resistance": 18.7,
+          "stop": 17.53
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "贵金属",
+        "industry_score": 71,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业71分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "601018",
+        "name": "宁波港",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 74,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "整理启动型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 3.63,
+            "entry_high": 3.64,
+            "stop": 3.57,
+            "target": 3.76,
+            "min_price_rr": 1.5,
+            "price_rr": 0.267,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 3.6,
+            "pivot": 3.76,
+            "stop": 3.57,
+            "atr": 0.0821,
+            "width_pct": 3.61,
+            "volume_ratio_5v5": 0.855,
+            "drawdown_pct": -1.06,
+            "rs5": 2.7371990605830177,
+            "previous_rs5": 0.5456877246612368
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:50",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 204621642.0,
+        "total_score": 94.8,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 1.92,
+          "distance_ma20": 2.03,
+          "rsi14": 59.2,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": true,
+          "ma20_gt_ma60": true
+        },
+        "chg20": 1.92,
+        "price": 3.72,
+        "levels": {
+          "ma5": 3.68,
+          "ma10": 3.675,
+          "ma20": 3.646,
+          "ma60": 3.591,
+          "ma60_slope": 0.45,
+          "atr14": 0.0829,
+          "support": 3.6,
+          "resistance": 3.76,
+          "stop": 3.57
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "航运港口",
+        "industry_score": 65,
+        "reason": [
+          "整理启动型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业65分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "600048",
+        "name": "保利发展",
+        "stock_score": 95,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 68,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 95,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 10,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 5.3,
+            "entry_high": 5.32,
+            "stop": 5.22,
+            "target": 5.47,
+            "min_price_rr": 1.5,
+            "price_rr": 0.667,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 5.26,
+            "pivot": 5.47,
+            "stop": 5.22,
+            "atr": 0.1571,
+            "width_pct": 3.99,
+            "volume_ratio_5v5": 0.704,
+            "drawdown_pct": -8.31,
+            "rs5": 2.3333319157210153,
+            "previous_rs5": 4.043063052745222
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间",
+            "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:33",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 563542314.51,
+        "total_score": 94.4,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 10,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 7.83,
+          "distance_ma20": 2.62,
+          "rsi14": 56.5,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 7.83,
+        "price": 5.37,
+        "levels": {
+          "ma5": 5.382,
+          "ma10": 5.358,
+          "ma20": 5.233,
+          "ma60": 5.38,
+          "ma60_slope": 0.44,
+          "atr14": 0.145,
+          "support": 5.26,
+          "resistance": 5.47,
+          "stop": 5.22
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "房地产开发",
+        "industry_score": 91,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业91分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间",
+          "尚未收复开盘价、昨收和已完成日线MA5，等待转强"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      },
+      {
+        "code": "605589",
+        "name": "圣泉集团",
+        "stock_score": 100,
+        "level": "watch",
+        "grade": "S",
+        "score_basis": "startup/v1",
+        "strength_score": 49,
+        "opportunity": {
+          "version": "startup/v1",
+          "candidate": true,
+          "setup": "超跌企稳型",
+          "score": 100,
+          "factors": {
+            "trend": 25,
+            "momentum": 20,
+            "capital": 20,
+            "rs": 15,
+            "risk": 20
+          },
+          "status": "候选待确认",
+          "plan": {
+            "mode": "支撑附近转强",
+            "entry_low": 26.0,
+            "entry_high": 26.2,
+            "stop": 25.42,
+            "target": 27.38,
+            "min_price_rr": 1.5,
+            "price_rr": 0.298,
+            "basis": "仅已完成日线；区间上沿受价格盈亏比限制，非净盈亏比",
+            "valid_on": "2026-12-21"
+          },
+          "triggered": false,
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "limitations": [
+            "日线与报价快照不证明分钟级企稳；不预测涨停",
+            "价格盈亏比未扣手续费及滑点；不含下单数量"
+          ],
+          "analysis_only": true,
+          "evidence": {
+            "as_of": "2026-12-18",
+            "support": 25.71,
+            "pivot": 27.38,
+            "stop": 25.42,
+            "atr": 1.1271,
+            "width_pct": 6.5,
+            "volume_ratio_5v5": 0.856,
+            "drawdown_pct": -36.85,
+            "rs5": 2.2126321608810895,
+            "previous_rs5": -3.4787402283381397
+          }
+        },
+        "buy_state": {
+          "state": "等待",
+          "reasons": [
+            "非连续交易时段，仅生成预案",
+            "现价不在条件买入区间，不随现价上移区间"
+          ],
+          "note": "非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核",
+          "off_session": true,
+          "as_of": "2026-12-21 11:33:45",
+          "time_independent_note": "买点状态随时点变化；core/watch 分类只看形态质量与行业"
+        },
+        "historical_amount_20": 471599250.78,
+        "total_score": 94.2,
+        "factor": {
+          "trend": 25,
+          "momentum": 20,
+          "capital": 20,
+          "rs": 15,
+          "risk": 20
+        },
+        "position": {
+          "rise20": 3.26,
+          "distance_ma20": 0.36,
+          "rsi14": 41.2,
+          "deduct": 0,
+          "reasons": []
+        },
+        "trend": {
+          "above_ma20": true,
+          "above_ma60": false,
+          "ma20_gt_ma60": false
+        },
+        "chg20": 3.26,
+        "price": 26.93,
+        "levels": {
+          "ma5": 26.838,
+          "ma10": 26.611,
+          "ma20": 26.834,
+          "ma60": 29.442,
+          "ma60_slope": -3.68,
+          "atr14": 1.1014,
+          "support": 25.71,
+          "resistance": 27.38,
+          "stop": 25.42
+        },
+        "quote_time": "2026-12-21 11:30:00",
+        "industry": "塑料",
+        "industry_score": 61,
+        "reason": [
+          "超跌企稳型",
+          "启动潜力与位置评分，不以放量大涨为前提",
+          "行业61分",
+          "候选待确认",
+          "非连续交易时段，仅生成预案",
+          "现价不在条件买入区间，不随现价上移区间"
+        ],
+        "first_seen": "2026-12-21",
+        "days_in_pool": 1,
+        "last_evaluated": "2026-12-21"
+      }
+    ],
+    "stats": {}
+  },
+  "positions": {
+    "etf": [],
+    "stock": []
+  },
+  "existing_watchlist": [
+    {
+      "code": "601333",
+      "name": "广深铁路",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。振幅2.95%紧凑、均量比0.949，回撤仅2.52%，午盘涨1.94%、当日量比1.20，有稳定结构；但行业50偏弱、RS5由2.557降至1.018，快照价格盈亏比0.077。候补等待行业及相对强度改善、收益空间重新核验，不随现价上移区间。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "600519",
+      "name": "贵州茅台",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。行业81、振幅4.06%、回撤2.08%，仍有整理价值；但均量比1.166未明显收敛，RS5由7.782降至1.146，RSI77.3、距MA20偏离4.03%，位置偏热。午盘涨0.13%、当日量比0.86不能证明供应持续收敛；价格盈亏比0.250，候补等待降温与RS恢复。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "601728",
+      "name": "中国电信",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。行业80、均量比0.946、历史回撤0.58%，有整理支撑；但振幅5.68%、RS5由8.104降至0.548，RSI74.6、20日涨10.99%、距MA20偏离5.26%，位置偏热且相对动能大幅减速。午盘涨0.44%、当日量比0.74，价格盈亏比0.024，候补等待位置与RS改善。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "603345",
+      "name": "安井食品",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；超跌企稳型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。振幅4.67%、均量比0.865，历史供应有所收敛、RSI60.4；但行业45弱、历史回撤11.05%，RS5由3.445降至2.224。午盘跌1.12%、当日量比0.81，反弹企稳与趋势修复仍待复核；价格盈亏比0.742，候补等待行业与重心改善。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "601077",
+      "name": "渝农商行",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。均量比0.770、振幅5.07%、回撤1.93%，午盘涨1.13%、当日量比1.15，结构和供应尚可；但行业69、RS5由7.504降至2.266，RSI70.5、20日涨10.11%、距MA20偏离4.83%，位置偏高且RS减速。价格盈亏比0.176，候补等待冷却与相对强度恢复。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "600276",
+      "name": "恒瑞医药",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；超跌企稳型；结构25/25、企稳10/20、抛压20/20、相对强度10/15、位置20/20。企稳仅10/20、历史回撤15.86%、振幅5.38%、均量比1.091，趋势损伤及供应收敛仍待确认。行业65、RS5由2.087降至1.531，午盘跌1.17%、当日量比0.98，尚未收复报价转强条件。RSI54.5、价格盈亏比0.912保留修复研究价值，候补等待低点与重心稳定，不因未站MA60淘汰。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "300498",
+      "name": "温氏股份",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压10/20、相对强度10/15、位置20/20。企稳20/20但抛压仅10/20，均量比1.720、振幅6.76%，历史供应仍偏大；行业65、RS5由4.906降至4.563，午盘跌1.14%、当日量比0.85不消除历史供应风险。RSI59.8、历史回撤1.61%，尚有整理研究价值；价格盈亏比0.629，候补等待缩量收敛和报价转强。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    },
+    {
+      "code": "600066",
+      "name": "宇通客车",
+      "added": "2026-10-26",
+      "tier": "candidate",
+      "reason": "外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；超跌企稳型；结构25/25、企稳20/20、抛压20/20、相对强度0/15、位置20/20。均量比0.639、企稳20/20，有超跌收敛线索；但振幅7.68%、历史回撤17.97%、行业50，RS5由8.733降至-1.674，已转为短期跑输，修复质量不足。午盘涨1.57%、当日量比1.06仅是反弹快照，价格盈亏比0.543；候补等待振幅收窄和RS转正，不因未站MA60机械淘汰。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。"
+    }
+  ],
+  "python_analysis": {
+    "generated_at": "2026-12-21 11:36:22",
+    "report": "╔═══════════════════════════════╗\n║  ⚡ 短线套利信号 收割后            ║\n║  2026-12-21                      ║\n╚═══════════════════════════════╝\n\n📊 【大盘】\n  🟢 上证指数: +0.35%\n  🟢 创业板指: +1.65%\n  🟢 科创50: +0.19%\n\n🏛️ 【市场环境评分】Market Score\n  市场状态: 🟢 A  |  市场评分: 90分  |  允许仓位: 80%\n  ① 指数趋势 30/30 | 上证指数站上MA20✓ | 创业板指站上MA20✓ | 科创50站上MA20✓\n  ② 赚钱效应 30/30 | 涨4687/跌771/平124(上涨84%得15分·新浪全市场扫描) | 涨停79/跌停9(净+70得15分)\n  ③ 成交量   10/20 | 缩量下跌(抛压减轻)：昨日量比0.81(390亿股/折算日均)得10分\n  ④ 外部环境 20/20 | 纳指+1.92%(11分·新浪) | 英伟达+2.50%(9分·新浪)\n  💡 市场强势，可积极建仓/加仓，单日仓位上限80%\n\n📈 【ETF核心池 (8只)】\n=======================================================\n\n🔴 【沪深300ETF(510300)】👀 观察中 评分:42/100 | 等级:C\n  🧮 五因子: 趋势2/30 动量11/20 资金8/20 强度11/20 风险10/10\n  价:4.077  涨跌:-0.02%  RSI14=31.0  量比=0.89\n  MA5=4.072 MA10=4.075 MA20=4.082 MA60=4.176\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.95%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘1.09% (标的+1.34% vs 大盘+2.43%)\n  📏 ATR波动率: 1.13%/日 (止损参考≈0.092)\n  布林:上4.193 中4.082 下3.971\n  🎯 支撑3.959  压力4.183\n  📈 价>MA10 MA20<MA60 MA60↓-0.9% 周线空头\n  ⚡ RSI31.0偏弱 MACD金叉 20日+1.3%\n  💰 量比0.89 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-1.1% 跑赢沪深300 +0.4% 20日+1.3%\n  🛡️ ATR1.13% 20日回撤-2.9%\n  🔴 1/8项偏多 → 偏空承压\n  ▶ ⚪ 继续观察：回踩4.075企稳买 / 破3.953弃\n  📋 状态机: WATCH ｜ 上次动作: 持有 → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入4.075~4.136后重新核验入场资格 / 破3.953放弃\n\n🟢 【科创50ETF(588000)】👀 观察中 评分:58/100 | 等级:B\n  🧮 五因子: 趋势14/30 动量11/20 资金8/20 强度18/20 风险7/10\n  价:1.423  涨跌:+0.49%  RSI14=44.4  量比=0.97\n  MA5=1.419 MA10=1.431 MA20=1.415 MA60=1.422\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.52%) 价在MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘7.20% (标的+9.63% vs 大盘+2.43%)\n  📏 ATR波动率: 3.51%/日 (止损参考≈0.1)\n  布林:上1.55 中1.415 下1.28\n  🎯 支撑1.233  压力1.499\n  📈 价>MA20 布林中轨上 MA20≈MA60粘合 MA60↓-1.5% 周线偏多\n  ⚡ RSI44.4中性 MACD零轴上死叉 20日+9.6%\n  💰 量比0.97 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+7.2% 跑赢沪深300 +8.7% 20日+9.6%强\n  🛡️ ATR3.51% 20日回撤-6.5%\n  🔴 2/8项偏多 → 偏空承压\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩1.393企稳买\n  📋 状态机: WATCH ｜ 上次动作: 持有 → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入1.393~1.414后重新核验入场资格 / 破1.351放弃\n\n🟢 【消费电子ETF(159732)】👀 观察中 评分:55/100 | 等级:B\n  🧮 五因子: 趋势10/30 动量14/20 资金9/20 强度16/20 风险6/10\n  价:1.002  涨跌:+2.24%  RSI14=43.5  量比=1.0\n  MA5=0.986 MA10=0.978 MA20=0.983 MA60=1.059\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.56%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘3.94% (标的+6.37% vs 大盘+2.43%)\n  📏 ATR波动率: 3.67%/日 (止损参考≈0.074)\n  布林:上1.058 中0.983 下0.908\n  🎯 支撑0.91  压力1.056\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-2.6% 周线偏多\n  ⚡ RSI43.5中性 MACD金叉 20日+6.4%\n  💰 量比1.0温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+3.9% 跑赢沪深300 +5.5% 20日+6.4%\n  🛡️ ATR3.67% 20日回撤-9.7%\n  📊 3/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.978企稳买\n  📋 状态机: WATCH ｜ 上次动作: 持有 → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.978~0.993后重新核验入场资格 / 破0.949放弃\n\n🔴 【黄金ETF(518880)】👀 观察中 评分:47/100 | 等级:C\n  🧮 五因子: 趋势3/30 动量15/20 资金8/20 强度11/20 风险10/10\n  价:7.486  涨跌:-0.49%  RSI14=53.3  量比=0.97\n  MA5=7.535 MA10=7.581 MA20=7.493 MA60=8.024\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.39%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘1.21% (标的+1.22% vs 大盘+2.43%)\n  📏 ATR波动率: 1.70%/日 (止损参考≈0.255)\n  布林:上7.767 中7.493 下7.219\n  🎯 支撑7.169  压力7.72\n  📈 价破MA60 MA20<MA60 MA60↓-1.4% 周线纠缠\n  ⚡ RSI53.3中性偏强 MACD金叉 20日+1.2%\n  💰 量比0.97 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-1.2% 跑赢沪深300 +0.3% 20日+1.2%\n  🛡️ ATR1.7% 20日回撤-3.2%\n  🔴 2/8项偏多 → 偏空承压\n  ▶ ⚪ 继续观察：回踩7.499企稳买 / 破7.274弃\n  📋 状态机: READY ｜ 上次动作: 买入(14:26) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入7.499~7.611后重新核验入场资格 / 破7.274放弃\n\n🟢 【半导体设备ETF(159516)】👀 观察中 评分:67/100 | 等级:B\n  🧮 五因子: 趋势18/30 动量19/20 资金6/20 强度19/20 风险5/10\n  价:0.577  涨跌:+0.35%  RSI14=51.7  量比=0.72\n  MA5=0.578 MA10=0.578 MA20=0.558 MA60=0.56\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.61%) 价在MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘10.93% (标的+13.36% vs 大盘+2.43%)\n  📏 ATR波动率: 4.82%/日 (止损参考≈0.056)\n  布林:上0.634 中0.558 下0.482\n  🎯 支撑0.459  压力0.595\n  📈 价>MA20+3% 布林中轨上 MA20≈MA60粘合 MA60↓-1.6% 周线多头\n  ⚡ RSI51.7中性偏强 MACD零轴上金叉 20日+13.4%\n  💰 量比0.72 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+10.9% 跑赢沪深300 +12.4% 20日+13.4%强\n  🛡️ ATR4.82% 20日回撤-10.9%\n  📊 5/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.556企稳买\n  📋 状态机: WATCH ｜ 上次动作: 清仓(18:27) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.556~0.564后重新核验入场资格 / 破0.539放弃\n\n🟢 【创新药指ETF(159858)】👀 观察中 评分:66/100 | 等级:B\n  🧮 五因子: 趋势13/30 动量15/20 资金14/20 强度15/20 风险9/10\n  价:0.646  涨跌:+1.57%  RSI14=52.0  量比=2.56\n  MA5=0.638 MA10=0.642 MA20=0.638 MA60=0.653\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.37%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘0.60% (标的+3.03% vs 大盘+2.43%)\n  📏 ATR波动率: 2.15%/日 (止损参考≈0.028)\n  布林:上0.661 中0.638 下0.615\n  🎯 支撑0.609  压力0.653\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60微↓-0.4% 周线偏多\n  ⚡ RSI52.0中性偏强 MACD金叉 20日+3.0%\n  💰 量比2.56放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+0.6% 跑赢沪深300 +2.1% 20日+3.0%\n  🛡️ ATR2.15% 20日回撤-3.1%\n  📊 5/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.642企稳买\n  📋 状态机: WATCH ｜ 上次动作: 清仓(14:49) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.642~0.652后重新核验入场资格 / 破0.623放弃\n\n🟢 【医疗ETF(512170)】👀 观察中 评分:81/100 | 等级:S\n  🧮 五因子: 趋势24/30 动量18/20 资金14/20 强度15/20 风险10/10\n  价:0.345  涨跌:+2.37%  RSI14=67.5  量比=3.18\n  MA5=0.338 MA10=0.337 MA20=0.333 MA60=0.336\n  📐 趋势三要件: ⚠️未全满足 | MA60↑(+0.03%) 价在MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘2.12% (标的+4.55% vs 大盘+2.43%)\n  📏 ATR波动率: 1.94%/日 (止损参考≈0.013)\n  布林:上0.345 中0.333 下0.321\n  🎯 支撑0.318  压力0.345\n  📈 价>MA20+3% 布林中轨上 MA20≈MA60粘合 MA60微↑+0.0% 周线多头\n  ⚡ RSI67.5健康多头 MACD零轴上金叉 20日+4.5%\n  💰 量比3.18放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+2.1% 跑赢沪深300 +3.6% 20日+4.5%\n  🛡️ ATR1.94% 20日回撤-2.7%\n  ✅ 7/8项偏多 → 共振看多\n  📍 结构买入区0.337~0.342；参考压力0.342；新仓止损参考0.327\n  🚦 入场检查：连续交易时段外，仅生成预案；现价未进入结构支撑买入区，禁止上移买入区追价；必须满足止损价 < 入场价 < 参考目标\n  📋 状态机: READY ｜ 上次动作: 买入(14:28) → 本次: 持有\n  ⚪ 入场资格未通过，评分不直接转为买入\n  🔄 变化原因: 连续交易时段外，仅生成预案；现价未进入结构支撑买入区，禁止上移买入区追价；必须满足止损价 < 入场价 < 参考目标\n  🎯 下一触发: 进入0.337~0.342后重新核验入场资格 / 破0.327放弃\n\n🟢 【科创芯片ETF汇添富(588750)】👀 观察中 评分:55/100 | 等级:B\n  🧮 五因子: 趋势10/30 动量12/20 资金9/20 强度18/20 风险6/10\n  价:1.829  涨跌:+0.22%  RSI14=44.2  量比=1.18\n  MA5=1.827 MA10=1.842 MA20=1.819 MA60=1.844\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.89%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘8.55% (标的+10.98% vs 大盘+2.43%)\n  📏 ATR波动率: 4.26%/日 (止损参考≈0.156)\n  布林:上2.022 中1.819 下1.616\n  🎯 支撑1.548  压力1.948\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-1.9% 周线偏多\n  ⚡ RSI44.2中性 MACD零轴上死叉 20日+11.0%\n  💰 量比1.18温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+8.6% 跑赢沪深300 +10.1% 20日+11.0%强\n  🛡️ ATR4.26% 20日回撤-7.9%\n  📊 3/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩1.779企稳买\n  📋 状态机: WATCH ｜ 上次动作: 清仓(14:49) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入1.779~1.806后重新核验入场资格 / 破1.726放弃\n\n👀 【观察清单 (8只)】\n=======================================================\n\n🟢 【通信ETF(515880)】👀 观察中 评分:53/100 | 等级:B\n  🧮 五因子: 趋势10/30 动量15/20 资金6/20 强度18/20 风险4/10\n  价:0.425  涨跌:+1.43%  RSI14=44.9  量比=0.67\n  MA5=0.42 MA10=0.413 MA20=0.416 MA60=0.474\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-4.24%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘9.12% (标的+11.55% vs 大盘+2.43%)\n  📏 ATR波动率: 4.68%/日 (止损参考≈0.04)\n  布林:上0.46 中0.416 下0.372\n  🎯 支撑0.373  压力0.457\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-4.2% 周线偏多\n  ⚡ RSI44.9中性 MACD金叉 20日+11.6%\n  💰 量比0.67 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+9.1% 跑赢沪深300 +10.6% 20日+11.6%强\n  🛡️ ATR4.68% 20日回撤-12.2%\n  📊 3/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.413企稳买\n  📋 状态机: WATCH ｜ 上次动作: 清仓(09:25) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.413~0.419后重新核验入场资格 / 破0.401放弃\n\n🟢 【稀有金属ETF(562800)】👀 观察中 评分:64/100 | 等级:B\n  🧮 五因子: 趋势10/30 动量16/20 资金14/20 强度16/20 风险8/10\n  价:0.686  涨跌:+1.18%  RSI14=45.3  量比=1.56\n  MA5=0.682 MA10=0.679 MA20=0.67 MA60=0.723\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.21%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘3.93% (标的+6.36% vs 大盘+2.43%)\n  📏 ATR波动率: 2.90%/日 (止损参考≈0.04)\n  布林:上0.717 中0.67 下0.623\n  🎯 支撑0.614  压力0.698\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-2.2% 周线偏多\n  ⚡ RSI45.3中性偏强 MACD金叉 20日+6.4%\n  💰 量比1.56放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+3.9% 跑赢沪深300 +5.5% 20日+6.4%\n  🛡️ ATR2.9% 20日回撤-6.2%\n  📊 4/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.679企稳买\n  📋 状态机: WATCH ｜ 上次动作: 清仓(09:26) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.679~0.689后重新核验入场资格 / 破0.659放弃\n\n🔴 【有色金属ETF(512400)】👀 观察中 评分:55/100 | 等级:B\n  🧮 五因子: 趋势8/30 动量15/20 资金8/20 强度15/20 风险9/10\n  价:1.325  涨跌:-0.53%  RSI14=45.9  量比=1.11\n  MA5=1.329 MA10=1.33 MA20=1.311 MA60=1.428\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.29%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘0.92% (标的+3.35% vs 大盘+2.43%)\n  📏 ATR波动率: 2.67%/日 (止损参考≈0.071)\n  布林:上1.386 中1.311 下1.236\n  🎯 支撑1.213  压力1.343\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-2.3% 周线纠缠\n  ⚡ RSI45.9中性偏强 MACD金叉 20日+3.4%\n  💰 量比1.11 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+0.9% 跑赢沪深300 +2.4% 20日+3.4%\n  🛡️ ATR2.67% 20日回撤-4.2%\n  📊 3/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩1.305企稳买\n  📋 状态机: READY ｜ 上次动作: 买入(11:10) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入1.305~1.325后重新核验入场资格 / 破1.266放弃\n\n🔴 【煤炭ETF(515220)】👀 观察中 评分:66/100 | 等级:B\n  🧮 五因子: 趋势14/30 动量19/20 资金8/20 强度15/20 风险10/10\n  价:1.212  涨跌:-0.49%  RSI14=66.7  量比=1.02\n  MA5=1.214 MA10=1.195 MA20=1.169 MA60=1.207\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.36%) 价在MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘3.14% (标的+5.57% vs 大盘+2.43%)\n  📏 ATR波动率: 1.93%/日 (止损参考≈0.047)\n  布林:上1.23 中1.169 下1.108\n  🎯 支撑1.122  压力1.224\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60微↓-0.4% 周线偏多\n  ⚡ RSI66.7健康多头 MACD零轴上金叉 20日+5.6%\n  💰 量比1.02 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+3.1% 跑赢沪深300 +4.7% 20日+5.6%\n  🛡️ ATR1.93% 20日回撤-3.2%\n  📊 4/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩1.195企稳买\n  📋 状态机: READY ｜ 上次动作: 买入(14:25) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入1.195~1.213后重新核验入场资格 / 破1.159放弃\n\n🟢 【恒生科技ETF(513180)】👀 观察中 评分:62/100 | 等级:B\n  🧮 五因子: 趋势9/30 动量16/20 资金14/20 强度15/20 风险8/10\n  价:0.456  涨跌:+3.17%  RSI14=56.2  量比=1.88\n  MA5=0.447 MA10=0.445 MA20=0.442 MA60=0.481\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.78%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘1.21% (标的+3.64% vs 大盘+2.43%)\n  📏 ATR波动率: 2.59%/日 (止损参考≈0.024)\n  布林:上0.459 中0.442 下0.425\n  🎯 支撑0.424  压力0.458\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-1.8% 周线纠缠\n  ⚡ RSI56.2健康多头 MACD金叉 20日+3.6%\n  💰 量比1.88放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+1.2% 跑赢沪深300 +2.7% 20日+3.6%\n  🛡️ ATR2.59% 20日回撤-5.9%\n  📊 5/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.445企稳买\n  📋 状态机: READY ｜ 上次动作: 买入(13:30) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.445~0.452后重新核验入场资格 / 破0.432放弃\n\n🔴 【红利ETF(510880)】👀 观察中 评分:70/100 | 等级:A\n  🧮 五因子: 趋势27/30 动量17/20 资金8/20 强度8/20 风险10/10\n  价:3.422  涨跌:-0.81%  RSI14=54.5  量比=1.16\n  MA5=3.441 MA10=3.435 MA20=3.411 MA60=3.403\n  📐 趋势三要件: ✅全满足 | MA60↑(+0.18%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘1.61% (标的+0.82% vs 大盘+2.43%)\n  📏 ATR波动率: 1.07%/日 (止损参考≈0.073)\n  布林:上3.466 中3.411 下3.356\n  🎯 支撑3.367  压力3.455\n  📈 价>MA20 布林中轨上 MA20>MA60 MA60微↑+0.2% 周线多头\n  ⚡ RSI54.5中性偏强 MACD零轴上金叉 20日+0.8%\n  💰 量比1.16 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-1.6% 跑输沪深300 -0.1% 20日+0.8%\n  🛡️ ATR1.07% 20日回撤-1.0%\n  ✅ 6/8项偏多 → 共振看多\n  📍 结构买入区3.401~3.452；参考压力3.470；新仓止损参考3.299\n  ⚖️ 按500份估算：净目标收益10.55元，风险74.86元，净盈亏比0.14（要求≥1.5）\n  🚦 入场检查：连续交易时段外，仅生成预案；扣除费用和滑点后目标收益不足或净盈亏比不达标\n  📋 状态机: READY ｜ 上次动作: 买入(14:26) → 本次: 持有\n  ⚪ 入场资格未通过，评分不直接转为买入\n  🔄 变化原因: 连续交易时段外，仅生成预案；扣除费用和滑点后目标收益不足或净盈亏比不达标\n  🎯 下一触发: 进入3.401~3.452后重新核验入场资格 / 破3.299放弃\n\n🟢 【中证1000ETF(512100)】👀 观察中 评分:67/100 | 等级:B\n  🧮 五因子: 趋势11/30 动量16/20 资金14/20 强度18/20 风险8/10\n  价:2.567  涨跌:+2.68%  RSI14=54.6  量比=1.57\n  MA5=2.531 MA10=2.52 MA20=2.48 MA60=2.641\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.65%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘6.25% (标的+8.68% vs 大盘+2.43%)\n  📏 ATR波动率: 2.81%/日 (止损参考≈0.144)\n  布林:上2.661 中2.48 下2.299\n  🎯 支撑2.249  压力2.57\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-1.6% 周线偏多\n  ⚡ RSI54.6中性偏强 MACD金叉 20日+8.7%\n  💰 量比1.57放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+6.2% 跑赢沪深300 +7.8% 20日+8.7%强\n  🛡️ ATR2.81% 20日回撤-5.5%\n  📊 5/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩2.520企稳买\n  📋 状态机: READY ｜ 上次动作: 买入(14:45) → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入2.520~2.558后重新核验入场资格 / 破2.444放弃\n\n🟢 【游戏ETF(159869)】👀 观察中 评分:56/100 | 等级:B\n  🧮 五因子: 趋势8/30 动量15/20 资金14/20 强度11/20 风险8/10\n  价:0.927  涨跌:+3.00%  RSI14=51.4  量比=1.71\n  MA5=0.915 MA10=0.919 MA20=0.913 MA60=0.986\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.39%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘0.90% (标的+1.53% vs 大盘+2.43%)\n  📏 ATR波动率: 2.88%/日 (止损参考≈0.053)\n  布林:上0.953 中0.913 下0.873\n  🎯 支撑0.87  压力0.949\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-1.4% 周线纠缠\n  ⚡ RSI51.4中性偏强 MACD金叉 20日+1.5%\n  💰 量比1.71放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-0.9% 跑赢沪深300 +0.6% 20日+1.5%\n  🛡️ ATR2.88% 20日回撤-6.2%\n  📊 4/8项偏多\n  ▶ ⚪【B级】未达到当前建仓资格（中性偏多，观察为主（胜率不足，不轻仓试探）），继续观察：继续观察：回踩0.919企稳买\n  📋 状态机: WATCH ｜ 上次动作: 持有 → 本次: 持有\n  ⚪ P3持有：信号未转强，维持现状\n  🎯 下一触发: 进入0.919~0.933后重新核验入场资格 / 破0.891放弃\n\n📈 【个股观察 (11只, 20000元)】\n=======================================================\n\n🟢 【锐明技术(002970)】👀 启动形态研究 | 机会评分:90/100\n  传统强势评分:63/100（B级，仅背景，不是入选或买入门槛）\n  价:31.24  涨跌:+3.55%  RSI14=54.4  量比=1.65\n  MA5=30.672 MA10=30.516 MA20=29.994 MA60=34.442\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-3.02%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘6.31% (标的+8.74% vs 大盘+2.43%)\n  📏 ATR波动率: 4.29%/日 (止损参考≈2.683)\n  布林:上32.64 中29.994 下27.348\n  🎯 支撑26.42  压力31.7\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-3.0% 周线纠缠\n  ⚡ RSI54.4中性偏强 MACD金叉 20日+8.7%\n  💰 量比1.65放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+6.3% 跑赢沪深300 +7.8% 20日+8.7%强\n  🛡️ ATR4.29% 20日回撤-7.9%\n  📊 5/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分90/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳10/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.90%；5日均量/前5日均量0.95；结构低点29.71、整理上沿31.76\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【中国西电(601179)】👀 启动形态研究 | 机会评分:75/100\n  传统强势评分:44/100（C级，仅背景，不是入选或买入门槛）\n  价:10.4  涨跌:+0.19%  RSI14=46.1  量比=0.69\n  MA5=10.434 MA10=10.449 MA20=10.36 MA60=10.854\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.30%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘1.85% (标的+0.58% vs 大盘+2.43%)\n  📏 ATR波动率: 3.44%/日 (止损参考≈0.716)\n  布林:上10.894 中10.36 下9.826\n  🎯 支撑9.71  压力10.83\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-1.3% 周线纠缠\n  ⚡ RSI46.1中性偏强 MACD金叉 20日+0.6%\n  💰 量比0.69 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-1.9% 跑输沪深300 -0.3% 20日+0.6%\n  🛡️ ATR3.44% 20日回撤-5.5%\n  🔴 2/8项偏多 → 偏空承压\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分75/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压10/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅7.12%；5日均量/前5日均量1.38；结构低点10.26、整理上沿10.99\n  📍 条件买入区间(支撑附近转强)：10.36~10.49；失效位10.16；参考压力10.99；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【北方稀土(600111)】👀 启动形态研究 | 机会评分:75/100\n  传统强势评分:47/100（C级，仅背景，不是入选或买入门槛）\n  价:33.42  涨跌:+1.67%  RSI14=30.1  量比=1.35\n  MA5=33.322 MA10=33.667 MA20=33.446 MA60=34.762\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.90%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘0.56% (标的+2.99% vs 大盘+2.43%)\n  📏 ATR波动率: 3.03%/日 (止损参考≈2.027)\n  布林:上35.934 中33.446 下30.958\n  🎯 支撑30.89  压力35.83\n  📈 价破MA60 MA20<MA60 MA60↓-0.9% 周线纠缠\n  ⚡ RSI30.1偏弱 MACD金叉 20日+3.0%\n  💰 量比1.35放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+0.6% 跑赢沪深300 +2.1% 20日+3.0%\n  🛡️ ATR3.03% 20日回撤-8.3%\n  📊 3/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分75/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳10/20 抛压20/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅4.29%；5日均量/前5日均量0.66；结构低点32.63、整理上沿34.63\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【通富微电(002156)】👀 启动形态研究 | 机会评分:80/100\n  传统强势评分:52/100（B级，仅背景，不是入选或买入门槛）\n  价:42.55  涨跌:+0.59%  RSI14=44.7  量比=1.13\n  MA5=42.562 MA10=42.929 MA20=42.236 MA60=46.468\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.79%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘3.52% (标的+5.95% vs 大盘+2.43%)\n  📏 ATR波动率: 4.63%/日 (止损参考≈3.937)\n  布林:上47.164 中42.236 下37.308\n  🎯 支撑36.01  压力45.63\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-2.8% 周线纠缠\n  ⚡ RSI44.7中性 MACD金叉 20日+6.0%\n  💰 量比1.13温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+3.5% 跑赢沪深300 +5.0% 20日+6.0%\n  🛡️ ATR4.63% 20日回撤-8.5%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分80/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳10/20 抛压20/20 相对强度5/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅5.43%；5日均量/前5日均量0.56；结构低点41.42、整理上沿46.33\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【华勤技术(603296)】👀 启动形态研究 | 机会评分:90/100\n  传统强势评分:69/100（B级，仅背景，不是入选或买入门槛）\n  价:69.06  涨跌:+0.31%  RSI14=52.5  量比=1.03\n  MA5=67.69 MA10=67.033 MA20=66.727 MA60=68.437\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.25%) 价在MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘12.98% (标的+15.41% vs 大盘+2.43%)\n  📏 ATR波动率: 3.26%/日 (止损参考≈4.506)\n  布林:上71.644 中66.727 下61.81\n  🎯 支撑60.9  压力71.19\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-1.2% 周线多头\n  ⚡ RSI52.5中性偏强 MACD零轴上金叉 20日+15.4%\n  💰 量比1.03温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+13.0% 跑赢沪深300 +14.5% 20日+15.4%强\n  🛡️ ATR3.26% 20日回撤-7.7%\n  ✅ 6/8项偏多 → 共振看多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分90/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置10/20\n  形态证据截至2026-12-18：近5日振幅5.85%；5日均量/前5日均量0.68；结构低点65.50、整理上沿69.33\n  判定：现价已涨远或距失效位过远\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【翔鹭钨业(002842)】👀 启动形态研究 | 机会评分:90/100\n  传统强势评分:61/100（B级，仅背景，不是入选或买入门槛）\n  价:22.46  涨跌:+4.42%  RSI14=41.8  量比=3.95\n  MA5=21.52 MA10=21.446 MA20=21.316 MA60=24.697\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-4.44%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘6.76% (标的+9.19% vs 大盘+2.43%)\n  📏 ATR波动率: 4.76%/日 (止损参考≈2.14)\n  布林:上23.456 中21.316 下19.176\n  🎯 支撑19.07  压力23.74\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-4.4% 周线偏多\n  ⚡ RSI41.8中性 MACD金叉 20日+9.2%\n  💰 量比3.95放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+6.8% 跑赢沪深300 +8.3% 20日+9.2%强\n  🛡️ ATR4.76% 20日回撤-13.9%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分90/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置10/20\n  形态证据截至2026-12-18：近5日振幅6.48%；5日均量/前5日均量0.82；结构低点20.53、整理上沿22.03\n  判定：现价已涨远或距失效位过远\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【粤传媒(002181)】👀 启动形态研究 | 机会评分:60/100\n  传统强势评分:34/100（D级，仅背景，不是入选或买入门槛）\n  价:8.5  涨跌:+3.79%  RSI14=42.9  量比=2.38\n  MA5=8.344 MA10=8.378 MA20=8.508 MA60=9.505\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.89%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘7.67% (标的-5.24% vs 大盘+2.43%)\n  📏 ATR波动率: 3.86%/日 (止损参考≈0.656)\n  布林:上9.078 中8.508 下7.938\n  🎯 支撑8.08  压力9.24\n  📈 价>MA10 MA20<MA60 MA60↓-0.9% 周线纠缠\n  ⚡ RSI42.9中性 MACD金叉 20日-5.2%(弱)\n  💰 量比2.38放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 大幅跑输上证-7.7% 跑输沪深300 -6.2% 20日-5.2%弱\n  🛡️ ATR3.86% 20日回撤-12.6%\n  🔴 2/8项偏多 → 偏空承压\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分60/100（非涨停概率）\n  🧮 机会五因子：结构20/25 企稳0/20 抛压20/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.25%；5日均量/前5日均量0.70；结构低点8.16、整理上沿8.67\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【中国卫星(600118)】👀 启动形态研究 | 机会评分:65/100\n  传统强势评分:58/100（B级，仅背景，不是入选或买入门槛）\n  价:50.09  涨跌:+3.56%  RSI14=47.5  量比=2.06\n  MA5=49.07 MA10=49.79 MA20=49.893 MA60=52.42\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.40%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘3.13% (标的+5.56% vs 大盘+2.43%)\n  📏 ATR波动率: 4.57%/日 (止损参考≈4.583)\n  布林:上53.803 中49.893 下45.983\n  🎯 支撑45.63  压力53.8\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-1.4% 周线纠缠\n  ⚡ RSI47.5中性偏强 MACD金叉 20日+5.6%\n  💰 量比2.06放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+3.1% 跑赢沪深300 +4.7% 20日+5.6%\n  🛡️ ATR4.57% 20日回撤-10.5%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分65/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳0/20 抛压20/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅4.70%；5日均量/前5日均量0.55；结构低点48.09、整理上沿52.38\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【永鼎股份(600105)】👀 启动形态研究 | 机会评分:60/100\n  传统强势评分:57/100（B级，仅背景，不是入选或买入门槛）\n  价:22.46  涨跌:+1.95%  RSI14=47.5  量比=1.14\n  MA5=22.4 MA10=22.236 MA20=21.953 MA60=25.987\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-6.43%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘9.31% (标的+11.74% vs 大盘+2.43%)\n  📏 ATR波动率: 6.00%/日 (止损参考≈2.694)\n  布林:上24.66 中21.953 下19.246\n  🎯 支撑18.91  压力24.23\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-6.4% 周线偏多\n  ⚡ RSI47.5中性偏强 MACD金叉 20日+11.7%\n  💰 量比1.14温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+9.3% 跑赢沪深300 +10.8% 20日+11.7%强\n  🛡️ ATR6.0% 20日回撤-12.1%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分60/100（非涨停概率）\n  🧮 机会五因子：结构15/25 企稳10/20 抛压10/20 相对强度15/15 位置10/20\n  形态证据截至2026-12-18：近5日振幅10.88%；5日均量/前5日均量1.03；结构低点21.14、整理上沿23.44\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳；现价已涨远或距失效位过远\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【华锡有色(600301)】👀 启动形态研究 | 机会评分:75/100\n  传统强势评分:57/100（B级，仅背景，不是入选或买入门槛）\n  价:45.0  涨跌:+0.22%  RSI14=51.3  量比=1.2\n  MA5=45.09 MA10=45.473 MA20=44.992 MA60=45.619\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.20%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘0.96% (标的+1.47% vs 大盘+2.43%)\n  📏 ATR波动率: 1.76%/日 (止损参考≈1.586)\n  布林:上46.355 中44.992 下43.629\n  🎯 支撑43.78  压力46.01\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60微↓-0.2% 周线偏多\n  ⚡ RSI51.3中性偏强 MACD零轴上死叉 20日+1.5%\n  💰 量比1.2温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-1.0% 跑赢沪深300 +0.6% 20日+1.5%\n  🛡️ ATR1.76% 20日回撤-2.4%\n  📊 3/8项偏多\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分75/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳10/20 抛压20/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅3.60%；5日均量/前5日均量0.49；结构低点44.70、整理上沿46.33\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🟢 【立霸股份(603519)】👀 启动形态研究 | 机会评分:60/100\n  传统强势评分:40/100（C级，仅背景，不是入选或买入门槛）\n  价:13.4  涨跌:+1.52%  RSI14=45.7  量比=1.15\n  MA5=13.42 MA10=13.344 MA20=13.4 MA60=14.673\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-0.89%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘3.76% (标的-1.33% vs 大盘+2.43%)\n  📏 ATR波动率: 3.24%/日 (止损参考≈0.867)\n  布林:上14.007 中13.4 下12.793\n  🎯 支撑12.84  压力13.93\n  📈 价>MA10 MA20<MA60 MA60↓-0.9% 周线纠缠\n  ⚡ RSI45.7中性偏强 MACD金叉 20日-1.3%\n  💰 量比1.15温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-3.8% 跑输沪深300 -2.2% 20日-1.3%弱\n  🛡️ ATR3.24% 20日回撤-7.8%\n  🔴 2/8项偏多 → 偏空承压\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分60/100（非涨停概率）\n  🧮 机会五因子：结构20/25 企稳0/20 抛压20/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.39%；5日均量/前5日均量1.02；结构低点13.14、整理上沿13.98\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n\n🧺 【股票池 (13只逐只+0只简略, 生成2026-12-21 市场A级90分)】\n=======================================================\n\n🔴 【长鑫科技(688825)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:65/100（B级，仅背景，不是入选或买入门槛）\n  价:40.5  涨跌:-2.13%  RSI14=57.1  量比=1.74\n  MA5=40.54 MA10=40.532 MA20=39.037 MA60=42.616\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.67%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘10.38% (标的+12.81% vs 大盘+2.43%)\n  📏 ATR波动率: 3.63%/日 (止损参考≈2.944)\n  布林:上43.705 中39.037 下34.369\n  🎯 支撑32.69  压力41.75\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-2.7% 周线偏多\n  ⚡ RSI57.1健康多头 MACD零轴上金叉 20日+12.8%\n  💰 量比1.74放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+10.4% 跑赢沪深300 +11.9% 20日+12.8%强\n  🛡️ ATR3.63% 20日回撤-9.8%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅5.35%；5日均量/前5日均量0.51；结构低点39.61、整理上沿42.46\n  📍 条件买入区间(支撑附近转强)：40.00~40.51；失效位39.22；参考压力42.46；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池core: 总分99.2 行业半导体(95分) 入池1日 20日12.81% | 当日五因子选出，待外部AI裁决\n\n🔴 【小商品城(600415)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:74/100（A级，仅背景，不是入选或买入门槛）\n  价:12.4  涨跌:-1.67%  RSI14=61.1  量比=0.96\n  MA5=12.452 MA10=12.38 MA20=12.181 MA60=11.737\n  📐 趋势三要件: ✅全满足 | MA60↑(+0.50%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘0.79% (标的+1.64% vs 大盘+2.43%)\n  📏 ATR波动率: 2.77%/日 (止损参考≈0.686)\n  布林:上12.737 中12.181 下11.625\n  🎯 支撑11.53  压力12.61\n  📈 价>MA20 布林中轨上 MA20>MA60 MA60↑+0.5% 周线多头\n  ⚡ RSI61.1健康多头 MACD零轴上金叉 20日+1.6%\n  💰 量比0.96 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-0.8% 跑赢沪深300 +0.7% 20日+1.6%\n  🛡️ ATR2.77% 20日回撤-3.2%\n  ✅ 6/8项偏多 → 共振看多\n  🌱 启动机会：整理启动型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅5.36%；5日均量/前5日均量0.81；结构低点12.12、整理上沿12.77\n  📍 条件买入区间(支撑附近转强)：12.21~12.32；失效位12.03；参考压力12.77；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池core: 总分98.7 行业一般零售(91分) 入池1日 20日1.64% | 当日五因子选出，待外部AI裁决\n\n🟢 【中科三环(000970)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:57/100（B级，仅背景，不是入选或买入门槛）\n  价:9.36  涨跌:+2.52%  RSI14=40.6  量比=1.59\n  MA5=9.186 MA10=9.072 MA20=8.986 MA60=9.958\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-1.74%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘0.65% (标的+3.08% vs 大盘+2.43%)\n  📏 ATR波动率: 2.92%/日 (止损参考≈0.547)\n  布林:上9.677 中8.986 下8.295\n  🎯 支撑8.25  压力9.8\n  📈 价>MA20+3% 布林中轨上 MA20<MA60 MA60↓-1.7% 周线纠缠\n  ⚡ RSI40.6中性 MACD金叉 20日+3.1%\n  💰 量比1.59放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+0.7% 跑赢沪深300 +2.2% 20日+3.1%\n  🛡️ ATR2.92% 20日回撤-12.1%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅4.71%；5日均量/前5日均量0.93；结构低点8.92、整理上沿9.34\n  判定：非连续交易时段，仅生成预案；历史压力空间不足，暂无合格买入区间\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池core: 总分98.5 行业金属新材料(90分) 入池1日 20日3.08% | 当日五因子选出，待外部AI裁决\n\n🟢 【顺络电子(002138)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:42/100（C级，仅背景，不是入选或买入门槛）\n  价:36.98  涨跌:+1.59%  RSI14=34.6  量比=1.3\n  MA5=36.61 MA10=36.495 MA20=37.296 MA60=40.288\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.80%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘0.28% (标的+2.15% vs 大盘+2.43%)\n  📏 ATR波动率: 3.74%/日 (止损参考≈2.766)\n  布林:上40.432 中37.296 下34.16\n  🎯 支撑35.23  压力40.97\n  📈 价>MA10 MA20<MA60 MA60↓-2.8% 周线空头\n  ⚡ RSI34.6偏弱 MACD金叉 20日+2.1%\n  💰 量比1.3放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-0.3% 跑赢沪深300 +1.2% 20日+2.1%\n  🛡️ ATR3.74% 20日回撤-12.4%\n  🔴 2/8项偏多 → 偏空承压\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.40%；5日均量/前5日均量0.76；结构低点35.65、整理上沿37.93\n  📍 条件买入区间(支撑附近转强)：36.02~36.33；失效位35.28；参考压力37.93；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池core: 总分97.8 行业元件(85分) 入池1日 20日2.15% | 当日五因子选出，待外部AI裁决\n\n🔴 【君正集团(601216)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:80/100（S级，仅背景，不是入选或买入门槛）\n  价:5.0  涨跌:-0.20%  RSI14=64.0  量比=0.79\n  MA5=4.964 MA10=4.924 MA20=4.835 MA60=4.698\n  📐 趋势三要件: ✅全满足 | MA60↑(+0.53%) 价在MA60 MA20↑MA60\n  🟢 RS强度: 20日跑赢大盘5.80% (标的+8.23% vs 大盘+2.43%)\n  📏 ATR波动率: 2.54%/日 (止损参考≈0.254)\n  布林:上5.082 中4.835 下4.588\n  🎯 支撑4.58  压力5.01\n  📈 价>MA20+3% 布林中轨上 MA20>MA60 MA60↑+0.5% 周线多头\n  ⚡ RSI64.0健康多头 MACD零轴上金叉 20日+8.2%\n  💰 量比0.79 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+5.8% 跑赢沪深300 +7.3% 20日+8.2%强\n  🛡️ ATR2.54% 20日回撤-5.0%\n  ✅ 7/8项偏多 → 共振看多\n  🌱 启动机会：整理启动型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.12%；5日均量/前5日均量0.79；结构低点4.74、整理上沿5.03\n  📍 条件买入区间(支撑附近转强)：4.78~4.83；失效位4.70；参考压力5.03；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池core: 总分97.8 行业化学原料(85分) 入池1日 20日8.23% | 当日五因子选出，待外部AI裁决\n\n🔴 【金钼股份(601958)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:53/100（B级，仅背景，不是入选或买入门槛）\n  价:16.32  涨跌:-0.18%  RSI14=49.1  量比=0.78\n  MA5=16.108 MA10=16.121 MA20=15.863 MA60=17.009\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-2.01%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘1.45% (标的+3.88% vs 大盘+2.43%)\n  📏 ATR波动率: 3.55%/日 (止损参考≈1.16)\n  布林:上16.871 中15.863 下14.855\n  🎯 支撑14.64  压力16.47\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-2.0% 周线偏多\n  ⚡ RSI49.1中性偏强 MACD金叉 20日+3.9%\n  💰 量比0.78 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+1.4% 跑赢沪深300 +3.0% 20日+3.9%\n  🛡️ ATR3.55% 20日回撤-5.3%\n  📊 3/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅7.06%；5日均量/前5日均量0.96；结构低点15.58、整理上沿16.68\n  📍 条件买入区间(支撑附近转强)：15.74~15.92；失效位15.42；参考压力16.68；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分97.2 行业小金属(81分) 入池1日 20日3.88% | 当日五因子选出，待外部AI裁决\n\n🔴 【海康威视(002415)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:75/100（A级，仅背景，不是入选或买入门槛）\n  价:35.72  涨跌:-0.08%  RSI14=66.5  量比=0.91\n  MA5=35.766 MA10=35.489 MA20=34.817 MA60=34.277\n  📐 趋势三要件: ✅全满足 | MA60↑(+0.73%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘0.81% (标的+1.62% vs 大盘+2.43%)\n  📏 ATR波动率: 1.90%/日 (止损参考≈1.357)\n  布林:上36.401 中34.817 下33.233\n  🎯 支撑33.19  压力36.03\n  📈 价>MA20 布林中轨上 MA20>MA60 MA60↑+0.7% 周线多头\n  ⚡ RSI66.5健康多头 MACD零轴上金叉 20日+1.6%\n  💰 量比0.91 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-0.8% 跑赢沪深300 +0.7% 20日+1.6%\n  🛡️ ATR1.9% 20日回撤-4.8%\n  ✅ 6/8项偏多 → 共振看多\n  🌱 启动机会：整理启动型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅3.84%；5日均量/前5日均量0.84；结构低点34.91、整理上沿36.25\n  📍 条件买入区间(支撑附近转强)：35.09~35.33；失效位34.73；参考压力36.25；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分97.0 行业计算机设备(80分) 入池1日 20日1.62% | 当日五因子选出，待外部AI裁决\n\n🔴 【兴业银锡(000426)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:54/100（B级，仅背景，不是入选或买入门槛）\n  价:21.39  涨跌:-1.11%  RSI14=51.1  量比=1.25\n  MA5=21.62 MA10=21.63 MA20=20.983 MA60=24.788\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-4.46%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘6.42% (标的+8.85% vs 大盘+2.43%)\n  📏 ATR波动率: 5.27%/日 (止损参考≈2.254)\n  布林:上23.446 中20.983 下18.52\n  🎯 支撑17.77  压力22.38\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-4.5% 周线纠缠\n  ⚡ RSI51.1中性偏强 MACD金叉 20日+8.8%\n  💰 量比1.25放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+6.4% 跑赢沪深300 +7.9% 20日+8.8%强\n  🛡️ ATR5.27% 20日回撤-8.4%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.68%；5日均量/前5日均量0.52；结构低点20.96、整理上沿22.80\n  📍 条件买入区间(支撑附近转强)：21.25~21.52；失效位20.67；参考压力22.80；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分96.4 行业工业金属(76分) 入池1日 20日8.85% | 当日五因子选出，待外部AI裁决\n\n🟢 【中国化学(601117)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:73/100（A级，仅背景，不是入选或买入门槛）\n  价:7.24  涨跌:+0.42%  RSI14=59.0  量比=0.82\n  MA5=7.208 MA10=7.148 MA20=7.069 MA60=7.097\n  📐 趋势三要件: ⚠️未全满足 | MA60↑(+0.01%) 价在MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘0.41% (标的+2.84% vs 大盘+2.43%)\n  📏 ATR波动率: 1.87%/日 (止损参考≈0.271)\n  布林:上7.32 中7.069 下6.818\n  🎯 支撑6.79  压力7.24\n  📈 价>MA20 布林中轨上 MA20≈MA60粘合 MA60微↑+0.0% 周线多头\n  ⚡ RSI59.0健康多头 MACD零轴上金叉 20日+2.8%\n  💰 量比0.82 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+0.4% 跑赢沪深300 +1.9% 20日+2.8%\n  🛡️ ATR1.87% 20日回撤-2.0%\n  ✅ 6/8项偏多 → 共振看多\n  🌱 启动机会：整理启动型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅3.40%；5日均量/前5日均量0.95；结构低点7.05、整理上沿7.29\n  📍 条件买入区间(支撑附近转强)：7.09~7.12；失效位7.01；参考压力7.29；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分96.2 行业专业工程(75分) 入池1日 20日2.84% | 当日五因子选出，待外部AI裁决\n\n🔴 【湖南黄金(002155)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:49/100（C级，仅背景，不是入选或买入门槛）\n  价:17.89  涨跌:-1.81%  RSI14=51.3  量比=1.36\n  MA5=18.174 MA10=18.156 MA20=17.768 MA60=19.732\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-3.35%) 价破MA60 MA20↓MA60\n  🔴 RS强度: 20日跑输大盘0.26% (标的+2.17% vs 大盘+2.43%)\n  📏 ATR波动率: 3.77%/日 (止损参考≈1.349)\n  布林:上18.928 中17.768 下16.608\n  🎯 支撑16.26  压力18.61\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-3.4% 周线纠缠\n  ⚡ RSI51.3中性偏强 MACD金叉 20日+2.2%\n  💰 量比1.36放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-0.3% 跑赢沪深300 +1.3% 20日+2.2%\n  🛡️ ATR3.77% 20日回撤-5.6%\n  📊 3/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅4.86%；5日均量/前5日均量0.61；结构低点17.70、整理上沿18.70\n  📍 条件买入区间(支撑附近转强)：17.87~17.99；失效位17.53；参考压力18.70；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分95.7 行业贵金属(71分) 入池1日 20日2.17% | 当日五因子选出，待外部AI裁决\n\n🟢 【宁波港(601018)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:76/100（A级，仅背景，不是入选或买入门槛）\n  价:3.72  涨跌:+0.00%  RSI14=59.2  量比=1.5\n  MA5=3.68 MA10=3.675 MA20=3.646 MA60=3.591\n  📐 趋势三要件: ✅全满足 | MA60↑(+0.45%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘0.51% (标的+1.92% vs 大盘+2.43%)\n  📏 ATR波动率: 2.23%/日 (止损参考≈0.166)\n  布林:上3.733 中3.646 下3.559\n  🎯 支撑3.58  压力3.72\n  📈 价>MA20 布林中轨上 MA20>MA60 MA60↑+0.5% 周线多头\n  ⚡ RSI59.2健康多头 MACD零轴上金叉 20日+1.9%\n  💰 量比1.5 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-0.5% 跑赢沪深300 +1.0% 20日+1.9%\n  🛡️ ATR2.23% 20日回撤-2.4%\n  ✅ 6/8项偏多 → 共振看多\n  🌱 启动机会：整理启动型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅3.61%；5日均量/前5日均量0.85；结构低点3.60、整理上沿3.76\n  📍 条件买入区间(支撑附近转强)：3.63~3.64；失效位3.57；参考压力3.76；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分94.8 行业航运港口(65分) 入池1日 20日1.92% | 当日五因子选出，待外部AI裁决\n\n🔴 【保利发展(600048)】👀 启动形态研究 | 机会评分:95/100\n  传统强势评分:70/100（A级，仅背景，不是入选或买入门槛）\n  价:5.37  涨跌:-0.74%  RSI14=56.5  量比=0.91\n  MA5=5.382 MA10=5.358 MA20=5.233 MA60=5.38\n  📐 趋势三要件: ⚠️未全满足 | MA60↑(+0.44%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘5.40% (标的+7.83% vs 大盘+2.43%)\n  📏 ATR波动率: 2.70%/日 (止损参考≈0.29)\n  布林:上5.529 中5.233 下4.937\n  🎯 支撑4.93  压力5.41\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↑+0.4% 周线偏多\n  ⚡ RSI56.5健康多头 MACD零轴上金叉 20日+7.8%\n  💰 量比0.91 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+5.4% 跑赢沪深300 +6.9% 20日+7.8%\n  🛡️ ATR2.7% 20日回撤-3.2%\n  📊 5/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分95/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度10/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅3.99%；5日均量/前5日均量0.70；结构低点5.26、整理上沿5.47\n  📍 条件买入区间(支撑附近转强)：5.30~5.32；失效位5.22；参考压力5.47；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间；尚未收复开盘价、昨收和已完成日线MA5，等待转强\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分94.4 行业房地产开发(91分) 入池1日 20日7.83% | 当日五因子选出，待外部AI裁决\n\n🟢 【圣泉集团(605589)】👀 启动形态研究 | 机会评分:100/100\n  传统强势评分:50/100（B级，仅背景，不是入选或买入门槛）\n  价:26.93  涨跌:+1.24%  RSI14=41.2  量比=1.11\n  MA5=26.838 MA10=26.611 MA20=26.834 MA60=29.442\n  📐 趋势三要件: ⚠️未全满足 | MA60↓(-3.68%) 价破MA60 MA20↓MA60\n  🟢 RS强度: 20日跑赢大盘0.83% (标的+3.26% vs 大盘+2.43%)\n  📏 ATR波动率: 4.09%/日 (止损参考≈2.203)\n  布林:上29.064 中26.834 下24.604\n  🎯 支撑24.61  压力28.95\n  📈 价>MA20 布林中轨上 MA20<MA60 MA60↓-3.7% 周线纠缠\n  ⚡ RSI41.2中性 MACD金叉 20日+3.3%\n  💰 量比1.11温和放量涨 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+0.8% 跑赢沪深300 +2.4% 20日+3.3%\n  🛡️ ATR4.09% 20日回撤-10.7%\n  📊 4/8项偏多\n  🌱 启动机会：超跌企稳型 | 候选待确认 | 机会评分100/100（非涨停概率）\n  🧮 机会五因子：结构25/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅6.50%；5日均量/前5日均量0.86；结构低点25.71、整理上沿27.38\n  📍 条件买入区间(支撑附近转强)：26.00~26.20；失效位25.42；参考压力27.38；有效日2026-12-21\n  条件：区间内收复开盘价、昨收及已完成日线MA5，当日未触及失效位；价格盈亏比≥1.5（未扣费）\n  判定：非连续交易时段，仅生成预案；现价不在条件买入区间，不随现价上移区间\n  🔔 买点状态：等待｜非交易时段评估，仅生成预案；买点为时点量，下一交易时段复核\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 股票池启动候选，等待价格条件: 总分94.2 行业塑料(61分) 入池1日 20日3.26% | 当日五因子选出，待外部AI裁决\n\n🎯 【次日监测名单 (8只)】\n=======================================================\n\n🔴 【广深铁路(601333)】👀 启动形态研究 | 机会评分:65/100\n  传统强势评分:50/100（B级，仅背景，不是入选或买入门槛）\n  价:3.15  涨跌:-1.25%  RSI14=48.9  量比=1.01\n  MA5=3.198 MA10=3.168 MA20=3.165 MA60=3.155\n  📐 趋势三要件: ⚠️未全满足 | MA60↑(+0.19%) 价破MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘3.68% (标的-1.25% vs 大盘+2.43%)\n  📏 ATR波动率: 2.27%/日 (止损参考≈0.143)\n  布林:上3.239 中3.165 下3.091\n  🎯 支撑3.11  压力3.25\n  📈 价破MA60 MA20>MA60 MA60微↑+0.2% 周线空头\n  ⚡ RSI48.9中性偏强 MACD金叉 20日-1.2%\n  💰 量比1.01 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-3.7% 跑输沪深300 -2.2% 20日-1.2%弱\n  🛡️ ATR2.27% 20日回撤-3.1%\n  📊 3/8项偏多\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分65/100（非涨停概率）\n  🧮 机会五因子：结构10/25 企稳10/20 抛压10/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅5.79%；5日均量/前5日均量0.95；结构低点3.11、整理上沿3.29\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。振幅2.95%紧凑、均量比0.949，回撤仅2.52%，午盘涨1.94%、当日量比1.20，有稳定结构；但行业50偏弱、RS5由2.557降至1.018，快照价格盈亏比0.077。候补等待行业及相对强度改善、收益空间重新核验，不随现价上移区间。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【贵州茅台(600519)】👀 启动形态研究 | 机会评分:45/100\n  传统强势评分:67/100（B级，仅背景，不是入选或买入门槛）\n  价:1494.23  涨跌:-1.46%  RSI14=53.7  量比=1.36\n  MA5=1512.338 MA10=1519.401 MA20=1501.472 MA60=1405.268\n  📐 趋势三要件: ✅全满足 | MA60↑(+1.48%) 价在MA60 MA20↑MA60\n  🟢 RS强度: 20日跑赢大盘1.41% (标的+3.84% vs 大盘+2.43%)\n  📏 ATR波动率: 1.97%/日 (止损参考≈58.921)\n  布林:上1552.604 中1501.472 下1450.34\n  🎯 支撑1460.0  压力1542.0\n  📈 价>MA60 MA20>MA60 MA60↑+1.5% 周线偏多\n  ⚡ RSI53.7中性偏强 MACD零轴上死叉 20日+3.8%\n  💰 量比1.36放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑赢上证+1.4% 跑赢沪深300 +2.9% 20日+3.8%\n  🛡️ ATR1.97% 20日回撤-3.1%\n  📊 4/8项偏多\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分45/100（非涨停概率）\n  🧮 机会五因子：结构5/25 企稳10/20 抛压10/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅4.85%；5日均量/前5日均量0.78；结构低点1486.60、整理上沿1558.73\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳；启动机会评分不足\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。行业81、振幅4.06%、回撤2.08%，仍有整理价值；但均量比1.166未明显收敛，RS5由7.782降至1.146，RSI77.3、距MA20偏离4.03%，位置偏热。午盘涨0.13%、当日量比0.86不能证明供应持续收敛；价格盈亏比0.250，候补等待降温与RS恢复。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【中国电信(601728)】👀 启动形态研究 | 机会评分:65/100\n  传统强势评分:49/100（C级，仅背景，不是入选或买入门槛）\n  价:6.92  涨跌:-0.72%  RSI14=52.2  量比=1.17\n  MA5=6.934 MA10=6.901 MA20=6.934 MA60=6.797\n  📐 趋势三要件: ✅全满足 | MA60↑(+0.85%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘3.99% (标的-1.56% vs 大盘+2.43%)\n  📏 ATR波动率: 2.22%/日 (止损参考≈0.307)\n  布林:上7.134 中6.934 下6.734\n  🎯 支撑6.78  压力7.19\n  📈 价>MA10 MA20>MA60 MA60↑+0.8% 周线空头\n  ⚡ RSI52.2中性偏强 MACD零轴上死叉 20日-1.6%\n  💰 量比1.17 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-4.0% 跑输沪深300 -2.5% 20日-1.6%弱\n  🛡️ ATR2.22% 20日回撤-5.7%\n  📊 3/8项偏多\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分65/100（非涨停概率）\n  🧮 机会五因子：结构0/25 企稳20/20 抛压10/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅5.41%；5日均量/前5日均量0.73；结构低点6.66、整理上沿7.02\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。行业80、均量比0.946、历史回撤0.58%，有整理支撑；但振幅5.68%、RS5由8.104降至0.548，RSI74.6、20日涨10.99%、距MA20偏离5.26%，位置偏热且相对动能大幅减速。午盘涨0.44%、当日量比0.74，价格盈亏比0.024，候补等待位置与RS改善。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【安井食品(603345)】👀 启动形态研究 | 机会评分:45/100\n  传统强势评分:62/100（B级，仅背景，不是入选或买入门槛）\n  价:90.79  涨跌:-2.08%  RSI14=56.2  量比=1.58\n  MA5=92.602 MA10=93.901 MA20=92.327 MA60=86.381\n  📐 趋势三要件: ✅全满足 | MA60↑(+1.66%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘1.01% (标的+1.42% vs 大盘+2.43%)\n  📏 ATR波动率: 3.37%/日 (止损参考≈6.127)\n  布林:上97.6 中92.327 下87.054\n  🎯 支撑88.34  压力96.77\n  📈 价>MA60 MA20>MA60 MA60↑+1.7% 周线偏多\n  ⚡ RSI56.2健康多头 MACD零轴上死叉 20日+1.4%\n  💰 量比1.58放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-1.0% 跑赢沪深300 +0.5% 20日+1.4%\n  🛡️ ATR3.37% 20日回撤-6.2%\n  📊 3/8项偏多\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分45/100（非涨停概率）\n  🧮 机会五因子：结构15/25 企稳10/20 抛压0/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅9.57%；5日均量/前5日均量1.06；结构低点91.22、整理上沿99.95\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳；抛压尚未减弱；启动机会评分不足\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；超跌企稳型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。振幅4.67%、均量比0.865，历史供应有所收敛、RSI60.4；但行业45弱、历史回撤11.05%，RS5由3.445降至2.224。午盘跌1.12%、当日量比0.81，反弹企稳与趋势修复仍待复核；价格盈亏比0.742，候补等待行业与重心改善。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【渝农商行(601077)】👀 启动形态研究 | 机会评分:85/100\n  传统强势评分:40/100（C级，仅背景，不是入选或买入门槛）\n  价:6.98  涨跌:-0.99%  RSI14=38.8  量比=0.92\n  MA5=6.988 MA10=7.017 MA20=7.075 MA60=7.056\n  📐 趋势三要件: ⚠️未全满足 | MA60↑(+0.44%) 价破MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘5.75% (标的-3.32% vs 大盘+2.43%)\n  📏 ATR波动率: 1.99%/日 (止损参考≈0.277)\n  布林:上7.256 中7.075 下6.894\n  🎯 支撑6.96  压力7.3\n  📈 价破MA60 MA20>MA60 MA60↑+0.4% 周线空头\n  ⚡ RSI38.8偏弱 MACD零轴下死叉 20日-3.3%\n  💰 量比0.92 换手缺失(中性) 资金流缺失(中性)\n  🏆 大幅跑输上证-5.8% 跑输沪深300 -4.2% 20日-3.3%弱\n  🛡️ ATR1.99% 20日回撤-4.7%\n  🔴 2/8项偏多 → 偏空承压\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分85/100（非涨停概率）\n  🧮 机会五因子：结构10/25 企稳20/20 抛压20/20 相对强度15/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅4.66%；5日均量/前5日均量0.93；结构低点6.86、整理上沿7.23\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压20/20、相对强度10/15、位置20/20。均量比0.770、振幅5.07%、回撤1.93%，午盘涨1.13%、当日量比1.15，结构和供应尚可；但行业69、RS5由7.504降至2.266，RSI70.5、20日涨10.11%、距MA20偏离4.83%，位置偏高且RS减速。价格盈亏比0.176，候补等待冷却与相对强度恢复。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【恒瑞医药(600276)】👀 启动形态研究 | 机会评分:35/100\n  传统强势评分:35/100（C级，仅背景，不是入选或买入门槛）\n  价:45.35  涨跌:-0.55%  RSI14=26.5  量比=1.07\n  MA5=46.578 MA10=47.677 MA20=47.892 MA60=47.454\n  📐 趋势三要件: ⚠️未全满足 | MA60↑(+0.56%) 价破MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘7.38% (标的-4.95% vs 大盘+2.43%)\n  📏 ATR波动率: 2.39%/日 (止损参考≈2.167)\n  布林:上50.125 中47.892 下45.659\n  🎯 支撑45.35  压力49.0\n  📈 价破MA60 MA20>MA60 MA60↑+0.6% 周线空头\n  ⚡ RSI26.5超卖(无动量) MACD零轴下死叉 20日-5.0%\n  💰 量比1.07 换手缺失(中性) 资金流缺失(中性)\n  🏆 大幅跑输上证-7.4% 跑输沪深300 -5.9% 20日-5.0%弱\n  🛡️ ATR2.39% 20日回撤-7.5%\n  🔴 2/8项偏多 → 偏空承压\n  🌱 启动机会：超跌企稳型 | 不符合形态 | 机会评分35/100（非涨停概率）\n  🧮 机会五因子：结构5/25 企稳10/20 抛压0/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅9.91%；5日均量/前5日均量1.43；结构低点45.21、整理上沿49.69\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳；抛压尚未减弱；启动机会评分不足\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；超跌企稳型；结构25/25、企稳10/20、抛压20/20、相对强度10/15、位置20/20。企稳仅10/20、历史回撤15.86%、振幅5.38%、均量比1.091，趋势损伤及供应收敛仍待确认。行业65、RS5由2.087降至1.531，午盘跌1.17%、当日量比0.98，尚未收复报价转强条件。RSI54.5、价格盈亏比0.912保留修复研究价值，候补等待低点与重心稳定，不因未站MA60淘汰。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【温氏股份(300498)】👀 启动形态研究 | 机会评分:70/100\n  传统强势评分:45/100（C级，仅背景，不是入选或买入门槛）\n  价:16.67  涨跌:-2.34%  RSI14=54.3  量比=1.72\n  MA5=17.006 MA10=17.157 MA20=16.982 MA60=16.3\n  📐 趋势三要件: ✅全满足 | MA60↑(+1.16%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘6.95% (标的-4.52% vs 大盘+2.43%)\n  📏 ATR波动率: 2.56%/日 (止损参考≈0.854)\n  布林:上17.684 中16.982 下16.28\n  🎯 支撑16.45  压力17.49\n  📈 价>MA60 MA20>MA60 MA60↑+1.2% 周线空头\n  ⚡ RSI54.3中性偏强 MACD零轴上死叉 20日-4.5%\n  💰 量比1.72放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 大幅跑输上证-7.0% 跑输沪深300 -5.4% 20日-4.5%弱\n  🛡️ ATR2.56% 20日回撤-5.6%\n  📊 3/8项偏多\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分70/100（非涨停概率）\n  🧮 机会五因子：结构20/25 企稳20/20 抛压20/20 相对强度0/15 位置10/20\n  形态证据截至2026-12-18：近5日振幅4.15%；5日均量/前5日均量0.69；结构低点16.88、整理上沿17.58\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳；跌破结构失效位\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；整理启动型；结构25/25、企稳20/20、抛压10/20、相对强度10/15、位置20/20。企稳20/20但抛压仅10/20，均量比1.720、振幅6.76%，历史供应仍偏大；行业65、RS5由4.906降至4.563，午盘跌1.14%、当日量比0.85不消除历史供应风险。RSI59.8、历史回撤1.61%，尚有整理研究价值；价格盈亏比0.629，候补等待缩量收敛和报价转强。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n🔴 【宇通客车(600066)】👀 启动形态研究 | 机会评分:55/100\n  传统强势评分:63/100（B级，仅背景，不是入选或买入门槛）\n  价:31.74  涨跌:-0.97%  RSI14=56.2  量比=1.36\n  MA5=31.944 MA10=31.927 MA20=31.682 MA60=29.834\n  📐 趋势三要件: ✅全满足 | MA60↑(+1.52%) 价在MA60 MA20↑MA60\n  🔴 RS强度: 20日跑输大盘2.56% (标的-0.13% vs 大盘+2.43%)\n  📏 ATR波动率: 2.86%/日 (止损参考≈1.814)\n  布林:上32.68 中31.682 下30.684\n  🎯 支撑30.51  压力32.37\n  📈 价>MA20 布林中轨上 MA20>MA60 MA60↑+1.5% 周线多头\n  ⚡ RSI56.2健康多头 MACD零轴上死叉 20日-0.1%\n  💰 量比1.36放量跌 换手缺失(中性) 资金流缺失(中性)\n  🏆 跑输上证-2.6% 跑输沪深300 -1.0% 20日-0.1%弱\n  🛡️ ATR2.86% 20日回撤-4.9%\n  📊 5/8项偏多\n  🌱 启动机会：整理启动型 | 不符合形态 | 机会评分55/100（非涨停概率）\n  🧮 机会五因子：结构15/25 企稳10/20 抛压10/20 相对强度0/15 位置20/20\n  形态证据截至2026-12-18：近5日振幅5.91%；5日均量/前5日均量0.75；结构低点31.31、整理上沿33.16\n  判定：低点/重心或整理结构未稳定，缩量阴跌不算企稳；启动机会评分不足\n  🔔 买点状态：失效｜结构失效位被跌破或形态不成立：本轮不形成买点结论\n  限制：日线与报价快照不证明分钟级企稳；不预测涨停；价格盈亏比未扣手续费及滑点；不含下单数量\n  📌 监测来源：外部AI裁决；午盘包 2026-10-26 11:33:50（20261026113003_21d4d969），源Git提交 30494d82d450e70665430c0fdb8506135f4f33d0。startup/v1；超跌企稳型；结构25/25、企稳20/20、抛压20/20、相对强度0/15、位置20/20。均量比0.639、企稳20/20，有超跌收敛线索；但振幅7.68%、历史回撤17.97%、行业50，RS5由8.733降至-1.674，已转为短期跑输，修复质量不足。午盘涨1.57%、当日量比1.06仅是反弹快照，价格盈亏比0.543；候补等待振幅收窄和RS转正，不因未站MA60机械淘汰。形态日线截至2026-10-23，报价为2026-10-26 11:30快照，不证明分钟企稳；均量比指近5日/前5日，不同于当日量比。价格盈亏比未扣手续费及滑点，非净盈亏比。市场D27禁止新增买入；candidate不代表买入许可，计划仅当日有效，复核时不平移区间。（加入2026-10-26；未买入则次日自动移出）\n\n=======================================================\n💡 收割后总结\n  量化收割结束，可观察捡漏\n  但建议尾盘14:45再最终确认\n\n🧾 【手续费硬性规则】佣金万2.5最低5元/笔(买卖双向) + 卖出印花税0.05%(个股) + 过户费万0.1\n   小额交易先核验双边费用和滑点；不为摊薄手续费扩大原定风险预算\n   成本档位(买入): 1000元≈5.1元(0.51%) | 2000元≈5.2元(0.26%) | 3000元≈5.3元(0.18%) | 5000元≈5.5元(0.11%) | 10000元≈6.0元(0.06%)\n   卖出个股另加0.05%印花税；做T一买一卖成本≥10元，价差必须覆盖，否则白做\n\n⚠️ 仅供参考，投资有风险！\n\n📊 【分析完整性】目标48只 成功48只 失败0只 覆盖率100.0% 市场数据完整\n  说明: 单只失败不影响其余标的结论；失败标的的价格区间不得作为买点依据\n",
+    "diagnostics": ""
+  },
+  "decision_contract": {
+    "opportunity_version": "startup/v1",
+    "candidate_paths": [
+      "整理启动型",
+      "超跌企稳型"
+    ],
+    "budget_independent_research": true,
+    "strength_grade_is_not_candidate_gate": true,
+    "quality_classification_is_time_independent": true,
+    "buy_state_is_point_in_time": true,
+    "buy_states": [
+      "条件满足",
+      "等待",
+      "失效"
+    ],
+    "must_reject_yes_on_invalidated_buy_state": true,
+    "max_new_actions": 3,
+    "must_reject_stale_data": true,
+    "must_reject_unknown_or_D_market_new_entries": true,
+    "must_check_price_risk_reward_for_research": true,
+    "must_check_net_risk_reward_for_orders": true,
+    "positions_are_context_only": true,
+    "note": "本数据包不包含AI结论；外部AI按opportunity形态证据裁决监测质量。core/watch 是质量分级（只看形态与行业），不随扫描时点变化——午休/盘后扫描出的 core 有效，不得因为非交易时段而降低其分类。每只候选的买点状态见 buy_state：条件满足=本轮闸门全过；等待=形态成立但未到区间/未收复开盘·昨收·MA5/非交易时段；失效=形态不成立或已触及结构失效位。buy_state=失效的候选不得给出 YES（仅记录）。两类候选不要求站上MA60或放量大涨，不因预设预算淘汰。D级可监测但禁止新买；UNKNOWN拒绝裁决。仅引用包中条件区间，不编造价格；持仓仅作背景。"
+  }
+}
